@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аринн эта для тебя :3</title>
+
+<!-- Шрифт JetBrains Mono (моноширинный, с кириллицей).
+     Если интернета нет или хочешь без внешних ресурсов — просто удали эти 3 строки,
+     сайт возьмёт системный monospace-шрифт. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   1. ЦВЕТА И НАСТРОЙКИ  —  здесь легко поменять палитру
+   ========================================================== */
+:root{
+  /* Фон страницы */
+  --bg: #000;
+
+  /* Текст */
+  --text:       #d8d8d8;                 /* основной текст (мягкий белый) */
+  --text-dim:   #8a8a8a;                 /* второстепенный текст          */
+  --accent:     #b6f36a;                 /* АКЦЕНТ: зелёно-салатовый      */
+  --accent-soft:rgba(182,243,106,.35);   /* приглушённый акцент (рамки)   */
+
+  /* Шрифт */
+  --font: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+  /* Цветы букета */
+  --rose:     #ff4d6d;  --rose-d:  #c9184a;   /* красная роза   */
+  --rose2:    #ff8fab;  --rose2-d: #e0587f;   /* розовая роза   */
+  --daisy:    #fff5e1;  --daisy-c: #ffd23f;   /* ромашка        */
+  --tulipA:   #ff9f43;  --tulipA-d:#d9731a;   /* оранжевый тюльпан */
+  --tulipB:   #b983ff;  --tulipB-d:#8a4fe0;   /* фиолетовый тюльпан */
+  --sun:      #ffc300;  --sun-c:   #a8641f;   /* подсолнух      */
+  --lav:      #c4b0ff;  --lav2:    #8f6bff;   /* лаванда        */
+
+  /* Листья, упаковка, лента */
+  --leaf:   #5eea8f;
+  --leaf2:  #26a65b;
+  --paper:  #f3cfa8;
+  --paper-h:#ff8fab;
+  --ribbon: #ffd166;
+}
+
+/* ==========================================================
+   2. ОБЩИЕ СТИЛИ
+   ========================================================== */
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  min-height:100vh;
+  color:var(--text);
+  background:var(--bg);
+  font-family:var(--font);
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+pre{ font-family:inherit; }
+
+/* ==========================================================
+   3. РАСКЛАДКА
+   ========================================================== */
+main{
+  max-width:760px; margin:0 auto;
+  padding:56px 14px 48px;
+  display:flex; flex-direction:column; align-items:center;
+}
+
+/* ---------- Заголовок ---------- */
+.title{
+  margin:0; text-align:center; font-weight:300;
+  font-size:clamp(1rem,3.8vw,1.35rem);
+  letter-spacing:.35em; text-transform:uppercase;
+  color:var(--accent);
+  text-shadow:0 0 18px rgba(182,243,106,.35);
+  animation:fadeIn 2.4s ease both;
+}
+.subtitle{
+  margin:.9em 0 1.2em; text-align:center;
+  font-size:clamp(.75rem,2.8vw,.85rem); font-weight:300;
+  letter-spacing:.08em; color:var(--text-dim);
+  animation:fadeIn 3s ease .6s both;
+}
+@keyframes fadeIn{ from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:none;} }
+
+/* ---------- Букет ---------- */
+.bouquet-wrap{ display:flex; justify-content:center; width:100%; }
+#bouquet{
+  position:relative; margin:0;
+  line-height:1.05; letter-spacing:0;
+  white-space:pre; user-select:none;
+  width:fit-content;
+  animation:fadeIn 2s ease both;
+}
+.hint{
+  text-align:center; margin-top:.8em;
+  color:var(--accent); opacity:.6;
+  font-size:.75rem; font-weight:300; letter-spacing:.2em;
+  animation:bob 2.8s ease-in-out infinite;
+}
+@keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(5px);} }
+
+/* Цвета символов букета (классы c-xxx ставит JavaScript) */
+.c-rose   {color:var(--rose);}    .c-roseD  {color:var(--rose-d);}
+.c-rose2  {color:var(--rose2);}   .c-rose2D {color:var(--rose2-d);}
+.c-daisy  {color:var(--daisy);}   .c-daisyC {color:var(--daisy-c);}
+.c-tulipA {color:var(--tulipA);}  .c-tulipAD{color:var(--tulipA-d);}
+.c-tulipB {color:var(--tulipB);}  .c-tulipBD{color:var(--tulipB-d);}
+.c-sun    {color:var(--sun);}     .c-sunC   {color:var(--sun-c);}
+.c-lav    {color:var(--lav);}     .c-lav2   {color:var(--lav2);}
+.c-leaf   {color:var(--leaf);}    .c-leaf2  {color:var(--leaf2);}
+.c-paper  {color:var(--paper);}   .c-paperH {color:var(--paper-h);}
+.c-ribbon {color:var(--ribbon);}
+.c-glint  {color:#fff; text-shadow:0 0 8px #fff, 0 0 14px rgba(255,255,255,.6);}   /* «мерцание» */
+
+/* ---------- Блок с личным текстом ---------- */
+.message{
+  width:100%; max-width:540px; margin:38px 0 10px;
+  padding:30px 24px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  background:rgba(255,255,255,.02);
+}
+.message p{
+  margin:.65em 0;
+  font-size:clamp(.88rem,3.4vw,1.02rem);   /* размер текста: меняй здесь */
+  font-weight:300;
+  line-height:1.85;
+  color:var(--text);
+  text-shadow:0 1px 10px rgba(182,243,106,.12);
+}
+/* Акцентные слова — оборачивай в <span class="hl">...</span> */
+.hl{ color:var(--accent); font-weight:400; text-shadow:0 0 14px rgba(182,243,106,.35); }
+
+.message .ornament{
+  color:var(--accent); opacity:.55;
+  font-size:.75rem; letter-spacing:.35em;
+}
+.message .signature{
+  margin-top:1.6em;
+  color:var(--accent); font-weight:400;
+  font-size:clamp(.85rem,3.2vw,.98rem);
+  letter-spacing:.12em;
+}
+
+/* Плавное появление строк (задержку расставляет JS) */
+.reveal{
+  opacity:0; transform:translateY(12px);
+  transition:opacity 1.5s ease, transform 1.5s ease;
+  transition-delay:calc(var(--i,0) * 0.65s);
+}
+.message.visible .reveal{ opacity:1; transform:none; }
+
+/* ==========================================================
+   СЧЁТЧИК «сколько мы общаемся»
+   ========================================================== */
+.counter{
+  width:100%; max-width:540px; margin:22px 0 6px;
+  padding:28px 18px 24px;
+  text-align:center;
+  border:1px solid rgba(182,243,106,.22);
+  border-radius:18px;
+  background:rgba(182,243,106,.025);
+}
+.counter-title{
+  font-size:.72rem; font-weight:400;
+  letter-spacing:.3em; text-transform:uppercase;
+  color:var(--accent);
+}
+.counter-date{
+  margin:.7em 0 1.8em;
+  font-size:.75rem; font-weight:300; letter-spacing:.08em;
+  color:var(--text-dim);
+}
+.counter-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);   /* 3 колонки x 2 ряда (на телефоне и на ПК) */
+  gap:22px 8px;
+}
+.cell .num{
+  display:block;
+  font-size:clamp(1.6rem,8vw,2.3rem);     /* размер цифр: меняй здесь */
+  font-weight:300; line-height:1;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;      /* цифры одной ширины — ничего не «прыгает» */
+}
+.cell .num.accent{ color:var(--accent); text-shadow:0 0 16px rgba(182,243,106,.35); }
+.cell .lbl{
+  display:block; margin-top:.7em;
+  font-size:.68rem; font-weight:300;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--text-dim);
+}
+.counter-total{
+  margin-top:1.9em; padding-top:1.3em;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:.75rem; font-weight:300; letter-spacing:.08em;
+  color:var(--text-dim);
+}
+.counter-total b{ color:var(--accent); font-weight:400; }
+
+/* ---------- Кнопка ---------- */
+.btn{
+  font-family:inherit; font-size:.85rem; font-weight:400;
+  letter-spacing:.12em; color:var(--accent);
+  background:transparent;
+  border:1px solid var(--accent-soft);
+  padding:.85em 1.8em; border-radius:999px; cursor:pointer;
+  transition:transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{
+  transform:translateY(-2px);
+  background:rgba(182,243,106,.08);
+  border-color:var(--accent);
+  box-shadow:0 0 22px rgba(182,243,106,.18);
+}
+.btn:active{ transform:scale(.97); }
+.actions{ margin:22px 0 6px; text-align:center; }
+.footer{
+  margin-top:26px; text-align:center;
+  font-size:.75rem; font-weight:300; letter-spacing:.1em;
+  color:var(--text-dim);
+}
+
+/* ==========================================================
+   Сердечко-сюрприз: чёрный скруглённый квадрат с тонкой белой обводкой
+   ========================================================== */
+.heart-wrap{
+  position:fixed; inset:0; z-index:8; pointer-events:none;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0;
+}
+.heart-wrap.show{ animation:heartShow 5s ease forwards; }
+
+.heart-card{
+  /* размер квадрата: меняй здесь */
+  --size:min(88vw, 88vh, 460px);
+  width:var(--size); height:var(--size);
+  padding:16px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+
+  background:#000;
+  border:1px solid #fff;
+  border-radius:24px;
+}
+#heart{
+  margin:0; line-height:1.05; white-space:pre;
+  font-size:min(14px, calc((var(--size) - 48px) / 26));
+  text-shadow:0 0 10px rgba(255,77,109,.7);
+}
+#heart .h0{color:#ff4d6d;} #heart .h1{color:#ff8fab;} #heart .h2{color:#ffc2d1;}
+#heartCap{
+  margin-top:1.1em; text-align:center;
+  font-size:clamp(.85rem,3.6vw,1.05rem); font-weight:300; letter-spacing:.06em;
+  color:var(--accent);
+  text-shadow:0 0 14px rgba(182,243,106,.4);
+}
+@keyframes heartShow{
+  0%  { opacity:0; transform:scale(.6); }
+  10% { opacity:1; transform:scale(1.03); }
+  16% { transform:scale(1); }
+  88% { opacity:1; transform:scale(1); }
+  100%{ opacity:0; transform:scale(1.02); }
+}
+
+/* Для тех, у кого отключены анимации в системе */
+@media (prefers-reduced-motion:reduce){
+  .hint{ animation:none; }
+  .reveal{ transition-duration:.01s; transition-delay:0s; }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+  <h1 class="title">~ для тебя ~</h1>
+  <div class="subtitle">тут тебя ждёт небольшой сюрприз :3</div>
+
+  <!-- Сам букет рисуется скриптом ниже -->
+  <section class="bouquet-wrap">
+    <pre id="bouquet" role="img" aria-label="Букет цветов из ASCII-символов"></pre>
+  </section>
+  <div class="hint">~ листай вниз ~<br>v</div>
+
+  <!-- ======================================================
+       ТВОЙ ТЕКСТ — меняй прямо здесь.
+       Каждый <p class="reveal"> — отдельная строка, которая плавно
+       появляется. Слова для акцента: <span class="hl">слово</span>
+       ====================================================== -->
+  <section class="message" id="message">
+    <p class="ornament reveal">~ * ~ &lt;3 ~ * ~</p>
+
+    <p class="reveal"><span class="hl">можишь пахвастаца сваим падруням ,любимая котя мая,</span></p>
+    <p class="reveal">спасибо тибе за все,</p>
+    <p class="reveal">эти цветочки каторые не завянут тибе,</p>
+    <p class="reveal">сайт будэт работат всегда,</p>
+    <p class="reveal">буду добавлять сюда разные штучке про наши атнашения и так далее,</p>
+    <p class="reveal">я тебя очень очень сильно лублюю,</p>
+    <p class="reveal">спасиба что поддерживаеш все мои хобби, поддерживаеш меня моральна и так далии</p>
+    <p class="reveal"><span class="hl">я тибя очень очень сильна лублюю :33</span></p>
+
+    <!-- Подпись: замени [твоё имя] на своё -->
+    <p class="signature reveal">от тваего кошкмальчика фелепа</p>
+
+    <p class="ornament reveal">~ * ~ &lt;3 ~ * ~</p>
+  </section>
+
+  <!-- ======================================================
+       СЧЁТЧИК: сколько мы общаемся
+       Дата начала меняется в JS (константа START_DATE).
+       Всё внутри заполняется скриптом автоматически.
+       ====================================================== -->
+  <section class="counter" id="counter">
+    <div class="counter-title" id="cTitle">мы общаемся уже</div>
+    <div class="counter-date"  id="cDate"></div>
+
+    <div class="counter-grid">
+      <div class="cell"><span class="num" id="nY">0</span><span class="lbl" id="lY">лет</span></div>
+      <div class="cell"><span class="num" id="nMo">0</span><span class="lbl" id="lMo">месяцев</span></div>
+      <div class="cell"><span class="num" id="nD">0</span><span class="lbl" id="lD">дней</span></div>
+      <div class="cell"><span class="num" id="nH">00</span><span class="lbl" id="lH">часов</span></div>
+      <div class="cell"><span class="num" id="nMi">00</span><span class="lbl" id="lMi">минут</span></div>
+      <div class="cell"><span class="num accent" id="nS">00</span><span class="lbl" id="lS">секунд</span></div>
+    </div>
+
+    <div class="counter-total" id="cTotal"></div>
+  </section>
+
+  <div class="actions">
+    <button class="btn" id="moreBtn">Ещё сюрприз &lt;3</button>
+  </div>
+
+  <div class="footer">скоро здесь будет ещё больше :33</div>
+</main>
+
+<!-- Сердечко из символов на чёрном квадрате (появляется по кнопке) -->
+<div class="heart-wrap" id="heartWrap">
+  <div class="heart-card">
+    <pre id="heart"></pre>
+    <div id="heartCap"></div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================
+   НАСТРОЙКИ, КОТОРЫЕ МОЖНО МЕНЯТЬ
+   ========================================================== */
+
+/* ДАТА НАЧАЛА ОТСЧЁТА
+   Формат: new Date(год, МЕСЯЦ, число, часы, минуты, секунды)
+   ВНИМАНИЕ: месяцы считаются с нуля! 0 = январь, 10 = ноябрь, 11 = декабрь.
+   Сейчас стоит: 18 ноября 2026, 22:14 */
+const START_DATE = new Date(2026, 10, 18, 22, 14, 0);
+
+// Подписи, которые по очереди показываются под сердечком
+const CAPTIONS = [
+  "ты самая лучшая :33",
+  "обнимаю тебя крепко",
+  "ты моё солнышко",
+  "я всегда рядом",
+  "ты невероятная",
+  "улыбнись :3",
+  "люблю тебя очень-очень <3"
+];
+
+// Слово, из которого «сложено» сердечко
+const HEART_WORD = "люблю";
+
+/* ==========================================================
+   ВСПОМОГАТЕЛЬНОЕ
+   ========================================================== */
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
+const ease  = u => u < .5 ? 2*u*u : 1 - Math.pow(-2*u+2, 2)/2;   // плавное ускорение/замедление
+const esc   = c => c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c;
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ==========================================================
+   1. БУКЕТ ИЗ ASCII
+   ----------------------------------------------------------
+   Букет рисуется на сетке символов W x H.
+   Каждый цветок — «штамп» (картинка из символов) на конце стебля.
+   Стебли идут из одной точки (OX, OY) — «места, где букет перевязан».
+   ========================================================== */
+const W = 61, H = 34;      // размер сетки
+const OX = 30, OY = 27;    // точка, где сходятся стебли
+
+/* ---- Штампы цветов ----
+   Пробелы внутри цветка непрозрачные (закрывают стебли позади),
+   пробелы снаружи — прозрачные. */
+function art(s){
+  const rows = s.replace(/^\n/,'').replace(/\n$/,'').split('\n');
+  const w = Math.max(...rows.map(r => r.length));
+  return rows.map(r => r.padEnd(w,' '));
+}
+function makeStamp(src, clsOf){
+  const rows = art(src);
+  const ax = Math.floor(rows[0].length/2), ay = Math.floor(rows.length/2);
+  const cells = [];
+  rows.forEach((r,j)=>{
+    const a = r.search(/\S/), b = r.trimEnd().length - 1;
+    if(a < 0) return;
+    for(let i=a;i<=b;i++){
+      const ch = r[i];
+      cells.push({dx:i-ax, dy:j-ay, ch, cls: ch===' ' ? '' : clsOf(ch)});
+    }
+  });
+  return cells;
+}
+
+// Роза (символы @ и скобки)
+const ROSE_SRC = String.raw`
+  ,@@@,
+ (@(@)@)
+(@@@@@@@)
+ '@@@@@'
+`;
+const roseRed  = makeStamp(ROSE_SRC, c => c==='@' ? 'rose'  : 'roseD');
+const rosePink = makeStamp(ROSE_SRC, c => c==='@' ? 'rose2' : 'rose2D');
+
+// Ромашка (лепестки \ | / -, серединка @)
+const daisy = makeStamp(String.raw`
+ \  |  /
+-- (@) --
+ /  |  \
+`, c => c==='@' ? 'daisyC' : 'daisy');
+
+// Тюльпаны (символ #)
+const TULIP_SRC = String.raw`
+ /\|/\
+ |#|#|
+ \###/
+  \#/
+`;
+const tulipA = makeStamp(TULIP_SRC, c => c==='#' ? 'tulipA' : 'tulipAD');
+const tulipB = makeStamp(TULIP_SRC, c => c==='#' ? 'tulipB' : 'tulipBD');
+
+// Подсолнух (фигурные скобки {} и @)
+const sunflower = makeStamp(String.raw`
+ \\\|///
+-{@@@@@}-
+ ///|\\\
+`, c => (c==='@'||c==='{'||c==='}') ? 'sunC' : 'sun');
+
+// Лаванда (& и %)
+const lavender = makeStamp(String.raw`
+ &
+&%&
+&%&
+ %
+`, c => c==='%' ? 'lav2' : 'lav');
+
+// Мелкие белые цветочки-«гипсофила»
+const gyp = makeStamp(String.raw`
+ o
+o.o
+`, () => 'daisy');
+
+// Зелёные веточки
+const fern = makeStamp(String.raw`
+  \|/
+~~\|/~~
+`, c => c==='~' ? 'leaf2' : 'leaf');
+
+// Бант на упаковке
+const bow = makeStamp(String.raw`
+ .--.--.
+(  (@)  )
+ '--'--'
+   / \
+`, () => 'ribbon');
+
+/* ---- Список цветов (рисуются по порядку: сзади -> вперёд) ----
+   st   — штамп, x,y — положение цветка,
+   bud  — цвет бутона при «росте», leaf — сторона листика (-1 слева, 1 справа) */
+const FLOWERS = [
+  {st:sunflower, x:30, y:3,  bud:'sun',    leaf:-1},
+  {st:gyp,       x:24, y:4,  bud:'daisy'},
+  {st:gyp,       x:36, y:4,  bud:'daisy'},
+  {st:roseRed,   x:20, y:7,  bud:'rose',   leaf:-1},
+  {st:rosePink,  x:40, y:7,  bud:'rose2',  leaf: 1},
+  {st:gyp,       x:27, y:8,  bud:'daisy'},
+  {st:gyp,       x:34, y:8,  bud:'daisy'},
+  {st:tulipA,    x:12, y:12, bud:'tulipA', leaf:-1},
+  {st:tulipB,    x:48, y:12, bud:'tulipB', leaf: 1},
+  {st:lavender,  x:20, y:13, bud:'lav'},
+  {st:lavender,  x:41, y:13, bud:'lav'},
+  {st:daisy,     x:30, y:11, bud:'daisy',  leaf: 1},
+  {st:daisy,     x:15, y:17, bud:'daisy',  leaf:-1},
+  {st:daisy,     x:45, y:17, bud:'daisy',  leaf: 1},
+  {st:rosePink,  x:24, y:16, bud:'rose2',  leaf:-1},
+  {st:roseRed,   x:36, y:16, bud:'rose',   leaf: 1},
+  {st:fern,      x:22, y:21, bud:'leaf'},
+  {st:fern,      x:38, y:21, bud:'leaf'},
+  {st:fern,      x:26, y:22, bud:'leaf2'},
+  {st:fern,      x:34, y:22, bud:'leaf2'}
+];
+// Классы «лепестков», которые мерцают
+const PETAL_CLASSES = new Set(['rose','rose2','daisy','daisyC','tulipA','tulipB','sun','lav','lav2']);
+
+/* ---- Сетка символов ---- */
+let CH, CL;
+function clearGrid(){
+  CH = Array.from({length:H}, () => Array(W).fill(' '));
+  CL = Array.from({length:H}, () => Array(W).fill(''));
+}
+function put(x,y,c,k){
+  if(x<0 || x>=W || y<0 || y>=H) return;
+  CH[y][x] = c;
+  CL[y][x] = (c===' ') ? '' : k;
+}
+function stampAt(cells, cx, cy){
+  for(const c of cells) put(cx + c.dx, cy + c.dy, c.ch, c.cls);
+}
+
+/* ---- Обёртка (бумажный конус с сердечками <3) ---- */
+function drawPaper(){
+  const top = 26, bottom = 33;
+  for(let y=top; y<=bottom; y++){
+    const hw = Math.round(13 - (y-top)*1.3);          // полуширина конуса
+    for(let x=-hw+1; x<=hw-1; x++){
+      let ch, k = 'paperH';
+      if(y===top)         { ch = '~'; k = 'paper'; }                       // рюш сверху
+      else if(y===bottom) { ch = '_'; k = 'paper'; }                       // низ конуса
+      else                { ch = ['<','3',' ',' '][((x+y*2)%4+4)%4]; }     // узор
+      put(OX+x, y, ch, k);
+    }
+    put(OX-hw, y, '\\', 'paper');
+    put(OX+hw, y, '/',  'paper');
+  }
+  stampAt(bow, OX, 30);
+}
+
+/* ---- Главная функция рисования кадра ---- */
+const pre = $('bouquet');
+let boostUntil = 0;     // «усиленное мерцание» после кнопки сюрприза
+
+function rnd(x,y,s){ const v = Math.sin(x*12.9898 + y*78.233 + s*37.719)*43758.5453; return v - Math.floor(v); }
+
+function draw(el){
+  clearGrid();
+
+  // 1) считаем форму каждого стебля
+  const info = FLOWERS.map((f,i)=>{
+    const yEnd = f.y + 1, len = OY - yEnd;
+    const g = REDUCE ? 1 : ease(clamp((el - 0.3 - i*0.16) / 2.0, 0, 1));   // «рост» при загрузке
+    const amp = REDUCE ? 0 : 0.5 + len*0.055;                              // сила покачивания
+    const sx = f.x + Math.sin(el*(0.5 + 0.07*(i%4)) + i*1.7) * amp * g;    // покачивание верхушки
+    const bend = ((i*37)%5 - 2) * 0.6;                                     // лёгкий изгиб стебля
+    const xAt = u => OX + (sx-OX)*u + bend*Math.sin(Math.PI*u);
+    return {f, i, len, g, sx, xAt, rows: Math.floor(len*g)};
+  });
+
+  // 2) стебли  ( | / \ _ )
+  for(const s of info){
+    const k = s.i % 2 ? 'leaf' : 'leaf2';
+    for(let r=1; r<=s.rows; r++){
+      const y = OY - r;
+      const x0 = s.xAt(r/s.len), x1 = s.xAt(Math.min(r+1, s.len)/s.len);
+      const d = x1 - x0;
+      const ch = d < -0.5 ? '\\' : d > 0.5 ? '/' : '|';
+      const a = Math.round(x0), b = Math.round(x1);
+      put(a, y, ch, k);
+      if(Math.abs(b-a) >= 2){                       // пологий участок — заполняем '_'
+        const dir = Math.sign(b-a);
+        for(let xx=a+dir; xx!==b; xx+=dir) put(xx, y, '_', k);
+      }
+    }
+  }
+
+  // 3) листики  <~~  и  ~~>
+  for(const s of info){
+    if(!s.f.leaf || s.rows < Math.round(s.len*0.5)+1) continue;
+    const r = Math.round(s.len*0.5), y = OY - r, x = Math.round(s.xAt(r/s.len));
+    if(s.f.leaf < 0){ put(x-3,y,'<','leaf2'); put(x-2,y,'~','leaf'); put(x-1,y,'~','leaf'); }
+    else            { put(x+1,y,'~','leaf'); put(x+2,y,'~','leaf'); put(x+3,y,'>','leaf2'); }
+  }
+
+  // 4) головки цветов (или бутоны, пока стебель растёт)
+  for(const s of info){
+    if(s.g >= 1) stampAt(s.f.st, Math.round(s.sx), s.f.y);
+    else if(s.rows > 0) put(Math.round(s.xAt(s.rows/s.len)), OY - s.rows, 'o', s.f.bud);
+  }
+
+  // 5) обёртка и бант
+  drawPaper();
+
+  // 6) превращаем сетку в HTML (с «мерцанием» лепестков)
+  const sparkStep = Math.floor(el*2);
+  const prob = REDUCE ? 0 : (performance.now() < boostUntil ? 0.09 : 0.022);
+  let html = '';
+  for(let y=0; y<H; y++){
+    let run = '', cur = null;
+    const flush = () => { if(run) html += cur ? `<span class="c-${cur}">${run}</span>` : run; run=''; };
+    for(let x=0; x<W; x++){
+      let k = CL[y][x];
+      if(k && PETAL_CLASSES.has(k) && rnd(x,y,sparkStep) < prob) k = 'glint';
+      if(k !== cur){ flush(); cur = k; }
+      run += esc(CH[y][x]);
+    }
+    flush();
+    html += '\n';
+  }
+  pre.innerHTML = html;
+}
+
+/* ---- Подгоняем размер шрифта под экран (чтобы на телефоне не ломалось) ---- */
+function fit(){
+  const probe = document.createElement('span');
+  probe.textContent = 'M'.repeat(40);
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-size:100px;font-family:' +
+                        getComputedStyle(pre).fontFamily;
+  document.body.appendChild(probe);
+  const cw = probe.getBoundingClientRect().width / 40 / 100;     // ширина символа в «em»
+  probe.remove();
+  const byWidth  = (innerWidth - 24) / (W * cw);
+  const byHeight = Math.max(9, (innerHeight - 150) / (H * 1.05));
+  pre.style.fontSize = Math.max(5, Math.min(17, byWidth, byHeight)) + 'px';
+}
+let resizeT;
+addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(fit, 120); });
+
+/* ---- Запуск анимации ---- */
+fit();
+// Когда загрузится шрифт — пересчитываем размер (ширина символов может чуть поменяться)
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+const T0 = performance.now();
+draw(REDUCE ? 99 : 0);
+if(!REDUCE){
+  let last = 0;
+  (function loop(now){
+    requestAnimationFrame(loop);
+    if(now - last < 90) return;          // ~11 кадров/сек: плавно, но спокойно
+    last = now;
+    draw((now - T0)/1000);
+  })(T0);
+}
+
+/* ==========================================================
+   2. ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА
+   ========================================================== */
+(function setupMessage(){
+  const box = $('message');
+  box.querySelectorAll('.reveal').forEach((p,i) => p.style.setProperty('--i', i));
+  const show = () => box.classList.add('visible');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      if(entries.some(e => e.isIntersecting)){ show(); io.disconnect(); }
+    }, {threshold:.15});
+    io.observe(box);
+  } else show();
+})();
+
+/* ==========================================================
+   3. СЧЁТЧИК «СКОЛЬКО МЫ ОБЩАЕМСЯ»
+   ----------------------------------------------------------
+   Считает точную календарную разницу: годы, месяцы, дни,
+   часы, минуты, секунды. Если дата ещё впереди — показывает
+   обратный отсчёт, а когда она наступит, сам переключится.
+   ========================================================== */
+
+// Правильное склонение: plural(5, ['день','дня','дней']) -> "дней"
+function plural(n, forms){
+  n = Math.abs(n);
+  const a = n % 10, b = n % 100;
+  if(b > 10 && b < 20) return forms[2];
+  if(a > 1 && a < 5)   return forms[1];
+  if(a === 1)          return forms[0];
+  return forms[2];
+}
+const pad2 = n => String(n).padStart(2, '0');
+
+// Календарная разница между двумя датами (from < to)
+function calendarDiff(from, to){
+  let y  = to.getFullYear() - from.getFullYear();
+  let mo = to.getMonth()    - from.getMonth();
+  let d  = to.getDate()     - from.getDate();
+  let h  = to.getHours()    - from.getHours();
+  let mi = to.getMinutes()  - from.getMinutes();
+  let s  = to.getSeconds()  - from.getSeconds();
+
+  if(s  < 0){ s  += 60; mi--; }
+  if(mi < 0){ mi += 60; h--;  }
+  if(h  < 0){ h  += 24; d--;  }
+  if(d  < 0){
+    d += new Date(to.getFullYear(), to.getMonth(), 0).getDate();  // дней в предыдущем месяце
+    mo--;
+  }
+  if(mo < 0){ mo += 12; y--; }
+  return {y, mo, d, h, mi, s};
+}
+
+// Красивая надпись с датой начала: «с 18 ноября 2026, 22:14»
+(function showStartDate(){
+  const date = START_DATE.toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
+  const time = pad2(START_DATE.getHours()) + ':' + pad2(START_DATE.getMinutes());
+  $('cDate').textContent = 'с ' + date + ', ' + time;
+})();
+
+function tickCounter(){
+  const now = new Date();
+  const future = START_DATE > now;                       // дата ещё не наступила?
+  const a = future ? now : START_DATE;
+  const b = future ? START_DATE : now;
+  const t = calendarDiff(a, b);
+
+  // Цифры
+  $('nY').textContent  = t.y;
+  $('nMo').textContent = t.mo;
+  $('nD').textContent  = t.d;
+  $('nH').textContent  = pad2(t.h);
+  $('nMi').textContent = pad2(t.mi);
+  $('nS').textContent  = pad2(t.s);
+
+  // Подписи (с правильным склонением)
+  $('lY').textContent  = plural(t.y,  ['год','года','лет']);
+  $('lMo').textContent = plural(t.mo, ['месяц','месяца','месяцев']);
+  $('lD').textContent  = plural(t.d,  ['день','дня','дней']);
+  $('lH').textContent  = plural(t.h,  ['час','часа','часов']);
+  $('lMi').textContent = plural(t.mi, ['минута','минуты','минут']);
+  $('lS').textContent  = plural(t.s,  ['секунда','секунды','секунд']);
+
+  // Заголовок и общая сумма дней
+  const totalDays = Math.floor((b - a) / 86400000);
+  const daysWord  = plural(totalDays, ['день','дня','дней']);
+  if(future){
+    $('cTitle').textContent = 'до начала нашего отсчёта';
+    $('cTotal').innerHTML   = 'осталось всего: <b>' + totalDays + '</b> ' + daysWord;
+  } else {
+    $('cTitle').textContent = 'мы общаемся уже';
+    $('cTotal').innerHTML   = 'это всего <b>' + totalDays + '</b> ' + daysWord + ' вместе &lt;3';
+  }
+}
+tickCounter();
+setInterval(tickCounter, 1000);
+
+/* ==========================================================
+   4. КНОПКА «ЕЩЁ СЮРПРИЗ» — сердечко из символов
+   ========================================================== */
+function buildHeart(){
+  const cols = 42, rows = 22;
+  let out = '', k = 0;
+  for(let j=0;j<rows;j++){
+    for(let i=0;i<cols;i++){
+      const x = (i/(cols-1)*2 - 1) * 1.3;
+      const y = 1.3 - j*(2.5/(rows-1));
+      const v = Math.pow(x*x + y*y - 1, 3) - x*x*y*y*y;      // формула сердца
+      out += v <= 0 ? `<span class="h${(i+j)%3}">${HEART_WORD[k++ % HEART_WORD.length]}</span>` : ' ';
+    }
+    out += '\n';
+  }
+  $('heart').innerHTML = out;
+}
+buildHeart();
+
+let capIndex = 0;
+$('moreBtn').addEventListener('click', () => {
+  // подпись
+  $('heartCap').textContent = CAPTIONS[capIndex++ % CAPTIONS.length];
+  // сердечко (перезапуск анимации)
+  const wrap = $('heartWrap');
+  wrap.classList.remove('show'); void wrap.offsetWidth; wrap.classList.add('show');
+  // букет на несколько секунд мерцает сильнее
+  boostUntil = performance.now() + 4500;
+});
+</script>
+</body>
+</html>
