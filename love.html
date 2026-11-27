@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Аринн эта для тебя :3</title>
-<!-- Шрифт JetBrains Mono (моноширинный, с кириллицей).
-     Если интернета нет или хочешь без внешних ресурсов — просто удали эти 3 строки,
-     сайт возьмёт системный monospace-шрифт. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
-   1. ЦВЕТА И НАСТРОЙКИ  —  здесь легко поменять палитру
+   1. ПАЛИТРА — строгий чёрно-белый
    ========================================================== */
 :root{
-  --bg: #000;
-  --text:       #d8d8d8;
-  --text-dim:   #8a8a8a;
-  --accent:     #b6f36a;
-  --accent-soft:rgba(182,243,106,.35);
-  --font: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --bg:      #000;
+  --text:    #e6e6e6;
+  --dim:     #8c8c8c;
+  --line:    #e6e6e6;
+  --line-dim:#4a4a4a;
+  /* Pixelify Sans и Press Start 2P — ретро-шрифты С КИРИЛЛИЦЕЙ */
+  --px:   "Pixelify Sans", "Press Start 2P", monospace;
+  --mono: "VT323", ui-monospace, Consolas, "Courier New", monospace;
+  --title: "Press Start 2P", "Pixelify Sans", monospace;
 }
 /* ==========================================================
    2. ОБЩИЕ СТИЛИ
@@ -29,273 +29,378 @@
 html,body{ margin:0; padding:0; }
 body{
   min-height:100vh;
-  color:var(--text);
   background:var(--bg);
-  font-family:var(--font);
-  font-weight:400;
-  -webkit-font-smoothing:antialiased;
+  color:var(--text);
+  font-family:var(--px);
+  font-size:17px;
+  line-height:1.35;
+  -webkit-font-smoothing:none;
   overflow-x:hidden;
 }
+::selection{ background:#fff; color:#000; }
 pre{ font-family:inherit; }
-/* ==========================================================
-   3. РАСКЛАДКА
-   ========================================================== */
 main{
-  max-width:760px; margin:0 auto;
-  padding:56px 14px 48px;
-  display:flex; flex-direction:column; align-items:center;
+  max-width:640px; margin:0 auto;
+  padding:48px 14px 56px;
+  display:flex; flex-direction:column; align-items:center; gap:22px;
 }
-/* ---------- Заголовок (переливается градиентом) ---------- */
+/* ---------- Заголовок ---------- */
+.banner{ width:100%; text-align:center; animation:fadeIn 1.4s steps(6) both; }
 .title{
-  margin:0; text-align:center; font-weight:300;
-  font-size:clamp(1rem,3.8vw,1.35rem);
-  letter-spacing:.35em; text-transform:uppercase;
-  background:linear-gradient(90deg,#b6f36a,#6af3d0,#c4b0ff,#ff8fab,#ffd166,#b6f36a);
-  background-size:300% 100%;
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent; color:transparent;
-  filter:drop-shadow(0 0 10px rgba(182,243,106,.35));
-  animation:fadeIn 2.4s ease both, gradMove 7s linear infinite;
-}
-@keyframes gradMove{ from{background-position:0% 0;} to{background-position:300% 0;} }
-.subtitle{
-  margin:.9em 0 1.2em; text-align:center;
-  font-size:clamp(.75rem,2.8vw,.85rem); font-weight:300;
-  letter-spacing:.08em; color:var(--text-dim);
-  animation:fadeIn 3s ease .6s both;
-}
-@keyframes fadeIn{ from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:none;} }
-/* ---------- Букет ---------- */
-.bouquet-wrap{ display:flex; justify-content:center; width:100%; }
-#bouquet{
-  position:relative; margin:0;
-  line-height:1.05; letter-spacing:0;
-  white-space:pre; user-select:none;
-  width:fit-content;
-  animation:fadeIn 2s ease both;
-}
-/* свечение «вспышек» и частиц */
-#bouquet .gl{ text-shadow:0 0 6px currentColor, 0 0 12px currentColor; }
-.hint{
-  text-align:center; margin-top:.8em; white-space:pre-line;
-  color:var(--accent); opacity:.6;
-  font-size:.75rem; font-weight:300; letter-spacing:.2em;
-  animation:bob 2.8s ease-in-out infinite;
-}
-@keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(5px);} }
-/* ---------- Блок с личным текстом ---------- */
-.message{
-  width:100%; max-width:540px; margin:38px 0 10px;
-  padding:30px 24px;
-  text-align:center;
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:18px;
-  background:rgba(255,255,255,.02);
-}
-.message p{
-  margin:.65em 0;
-  font-size:clamp(.88rem,3.4vw,1.02rem);
-  font-weight:300;
-  line-height:1.85;
-  color:var(--text);
-  text-shadow:0 1px 10px rgba(182,243,106,.12);
-}
-.hl{ color:var(--accent); font-weight:400; animation:hlPulse 3s ease-in-out infinite; }
-@keyframes hlPulse{
-  0%,100%{ text-shadow:0 0 10px rgba(182,243,106,.3); }
-  50%    { text-shadow:0 0 20px rgba(182,243,106,.8), 0 0 36px rgba(106,243,208,.35); }
-}
-.message .ornament{
-  color:var(--accent); opacity:.55;
-  font-size:.75rem; letter-spacing:.35em;
-}
-.message .signature{
-  margin-top:1.6em;
-  color:var(--accent); font-weight:400;
-  font-size:clamp(.85rem,3.2vw,.98rem);
-  letter-spacing:.12em;
-}
-.reveal{
-  opacity:0; transform:translateY(12px);
-  transition:opacity 1.5s ease, transform 1.5s ease;
-  transition-delay:calc(var(--i,0) * 0.65s);
-}
-.message.visible .reveal{ opacity:1; transform:none; }
-/* ==========================================================
-   СЧЁТЧИК «сколько мы общаемся»
-   ========================================================== */
-.counter{
-  width:100%; max-width:540px; margin:22px 0 6px;
-  padding:28px 18px 24px;
-  text-align:center;
-  border:1px solid rgba(182,243,106,.22);
-  border-radius:18px;
-  background:rgba(182,243,106,.025);
-}
-.counter-title{
-  font-size:.72rem; font-weight:400;
-  letter-spacing:.3em; text-transform:uppercase;
-  color:var(--accent);
-}
-.counter-date{
-  margin:.7em 0 1.8em;
-  font-size:.75rem; font-weight:300; letter-spacing:.08em;
-  color:var(--text-dim);
-}
-.counter-grid{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:22px 8px;
-}
-.cell .num{
-  display:block;
-  font-size:clamp(1.6rem,8vw,2.3rem);
-  font-weight:300; line-height:1;
-  color:var(--text);
-  font-variant-numeric:tabular-nums;
-}
-.cell .num.accent{ color:var(--accent); text-shadow:0 0 16px rgba(182,243,106,.35); }
-.cell .lbl{
-  display:block; margin-top:.7em;
-  font-size:.68rem; font-weight:300;
+  margin:0 0 .9em; font-weight:400;
+  font-family:var(--title);
+  font-size:clamp(.95rem,4.6vw,1.4rem);
+  line-height:1.5;
   letter-spacing:.18em; text-transform:uppercase;
-  color:var(--text-dim);
+  color:#fff;
+  user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
 }
-.counter-total{
-  margin-top:1.9em; padding-top:1.3em;
-  border-top:1px solid rgba(255,255,255,.08);
-  font-size:.75rem; font-weight:300; letter-spacing:.08em;
-  color:var(--text-dim);
+.subtitle{
+  font-size:clamp(.9rem,3.2vw,1.1rem);
+  letter-spacing:.04em; color:var(--dim);
 }
-.counter-total b{ color:var(--accent); font-weight:400; }
-/* ---------- Кнопка ---------- */
-.btn{
-  font-family:inherit; font-size:.85rem; font-weight:400;
-  letter-spacing:.12em; color:var(--accent);
-  background:transparent;
-  border:1px solid var(--accent-soft);
-  padding:.85em 1.8em; border-radius:999px; cursor:pointer;
-  transition:transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+@keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+/* ---------- Вкладки ---------- */
+.tabs{ width:100%; display:flex; gap:10px; }
+.tab{
+  flex:1; padding:10px 6px 9px;
+  font-family:var(--title); font-size:.6rem; line-height:1.6; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--dim); background:#000; border:1px solid var(--line-dim); cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
-.btn:hover{
-  transform:translateY(-2px);
-  background:rgba(182,243,106,.08);
-  border-color:var(--accent);
-  box-shadow:0 0 22px rgba(182,243,106,.18);
+.tab:hover, .tab:focus-visible{ color:#fff; border-color:var(--line); outline:none; }
+.tab.active{ background:#fff; color:#000; border-color:#fff; }
+.pane{ width:100%; display:flex; flex-direction:column; align-items:center; gap:22px; }
+.pane[hidden]{ display:none; }
+/* ---------- Общая рамка ---------- */
+.box{
+  width:100%;
+  background:#000;
+  border:1px solid var(--line);
+  border-radius:0;
+  padding:16px 18px;
+  font-size:clamp(.95rem,3.4vw,1.12rem);
 }
-.btn:active{ transform:scale(.97); }
-.actions{ margin:22px 0 6px; text-align:center; }
-.footer{
-  margin-top:26px; text-align:center;
-  font-size:.75rem; font-weight:300; letter-spacing:.1em;
-  color:var(--text-dim);
+.box h2{ margin:0 0 1.2em; font-weight:400; font-family:var(--title); font-size:.62rem; line-height:1.6; color:#fff; letter-spacing:.06em; }
+.dim{ color:var(--dim); }
+/* ---------- Букет ---------- */
+.view{
+  width:100%;
+  display:flex; flex-direction:column; align-items:center;
+  padding:14px 0 10px;
+  background:#000;
+  border:1px solid var(--line);
+  animation:fadeIn 1.2s steps(6) .3s both;
 }
-/* ==========================================================
-   Сердечко-сюрприз
-   ========================================================== */
+#bouquet{
+  position:relative; margin:0;
+  font-family:var(--mono);
+  line-height:.72; letter-spacing:0;
+  white-space:pre; user-select:none;
+  width:fit-content;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#bouquet .gl{ text-shadow:0 0 6px currentColor, 0 0 12px currentColor; }
+.replay{
+  margin-top:10px;
+  font-family:var(--title); font-size:.5rem; line-height:1.6; letter-spacing:.06em;
+  color:var(--dim); text-align:center;
+}
+.hint{
+  text-align:center; white-space:pre-line;
+  color:var(--dim);
+  font-size:.9rem; letter-spacing:.2em;
+  animation:bob 1.2s steps(2) infinite;
+}
+@keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(4px);} }
+/* ---------- Диалог ---------- */
+.dlg-wrap{ width:100%; scroll-margin-top:30px; }
+.dlg{
+  position:relative; width:100%;
+  background:#000;
+  border:1px solid var(--line);
+  cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+.dlg:focus-visible{ outline:1px dashed #fff; outline-offset:3px; }
+.dlg-name{
+  position:absolute; top:-13px; left:14px;
+  padding:4px 10px 3px;
+  font-family:var(--title); font-size:.6rem; letter-spacing:.1em;
+  color:#000; background:#fff;
+}
+.dlg-count{ position:absolute; right:12px; top:6px; font-family:var(--title); font-size:.5rem; color:var(--dim); }
+.dlg-text{
+  min-height:7.6em;
+  padding:28px 54px 22px 20px;
+  font-family:var(--px);
+  font-size:clamp(1.05rem,4vw,1.35rem);
+  font-weight:500;
+  line-height:1.4; letter-spacing:.02em;
+  color:var(--text);
+  white-space:pre-wrap;
+}
+.dlg-text.hl{ color:#fff; }
+.dlg-text.sig{ color:var(--dim); }
+.chev{ position:absolute; right:16px; bottom:14px; display:flex; flex-direction:column; gap:1px; animation:chev 1s steps(2) infinite; }
+.chev i{ display:block; width:20px; height:8px; background:#fff; clip-path:polygon(0 0,100% 0,50% 100%); }
+.chev.end i{ background:var(--dim); }
+@keyframes chev{ 50%{ transform:translateY(3px); } }
+.dlg-hint{ margin-top:10px; text-align:center; font-family:var(--title); font-size:.5rem; line-height:1.6; color:var(--dim); letter-spacing:.06em; }
+/* ---------- Счётчик ---------- */
+.counter-date{ margin:0 0 1em; color:var(--dim); font-size:.95em; }
+.counter-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+.cell{
+  padding:12px 4px 10px; text-align:center;
+  border:1px solid var(--line-dim);
+}
+.cell .num{
+  display:block; font-family:var(--title); font-size:clamp(1.1rem,5.5vw,1.6rem);
+  line-height:1.2; color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+.cell .lbl{
+  display:block; margin-top:.5em;
+  font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--dim);
+}
+.counter-total{ margin-top:1em; padding-top:.8em; border-top:1px solid var(--line-dim); color:var(--dim); }
+.counter-total b{ color:#fff; font-weight:500; }
+/* ---------- Меню ---------- */
+.choice{
+  position:relative;
+  display:block; width:100%; text-align:left;
+  font-family:var(--px); font-size:inherit; font-weight:500; line-height:1.4;
+  color:var(--text); background:transparent; border:0; padding:5px 6px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.choice .k, .choice .key{ color:var(--dim); font-weight:400; }
+.choice:hover, .choice:focus-visible{ background:#fff; color:#000; outline:none; }
+.choice:hover .k, .choice:hover .key,
+.choice:focus-visible .k, .choice:focus-visible .key{ color:#000; }
+.choice:active{ transform:translate(1px,1px); }
+.footer{ text-align:center; font-size:.9rem; letter-spacing:.08em; color:var(--dim); }
+/* ---------- Галерея ---------- */
+.gal-status{ margin:-.4em 0 1em; color:var(--dim); font-size:.95em; }
+.gal-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
+.ph{
+  position:relative; display:block; padding:0; aspect-ratio:1/1; overflow:hidden;
+  background:#000; border:1px solid var(--line-dim); cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.ph img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  filter:grayscale(1) contrast(1.05); transition:filter .2s steps(3);
+}
+.ph:hover, .ph:focus-visible{ border-color:#fff; outline:none; }
+.ph:hover img, .ph:focus-visible img{ filter:none; }
+.ph .no{
+  position:absolute; left:0; bottom:0; padding:3px 6px 2px;
+  font-family:var(--title); font-size:.45rem; color:#000; background:#fff;
+}
+.gal-empty{ text-align:center; }
+.gal-slots{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:1.3em; }
+.slot{
+  aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+  border:1px dashed var(--line-dim); color:var(--line-dim);
+  font-family:var(--title); font-size:1.2rem;
+}
+.gal-empty p{ margin:0 0 .6em; font-size:clamp(1.05rem,4vw,1.3rem); font-weight:500; color:#fff; line-height:1.45; }
+.gal-note{ margin-top:1.1em; padding-top:.8em; border-top:1px solid var(--line-dim); color:var(--dim); font-size:.85rem; line-height:1.5; text-align:left; }
+/* ---------- Просмотр фото ---------- */
+.lb{
+  position:fixed; inset:0; z-index:70;
+  display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  background:rgba(0,0,0,.95); padding:50px 10px 20px;
+}
+.lb.show{ display:flex; }
+.lb img{ max-width:94vw; max-height:74vh; border:1px solid #fff; background:#000; }
+.lb-bar{ display:flex; align-items:center; gap:14px; font-family:var(--title); font-size:.55rem; color:var(--dim); }
+.lb-btn{
+  padding:10px 14px; font-family:var(--title); font-size:.6rem; color:#fff; background:#000;
+  border:1px solid #fff; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.lb-btn:hover, .lb-btn:focus-visible{ background:#fff; color:#000; outline:none; }
+.lb .close{ position:absolute; top:12px; right:12px; }
+/* ---------- Всплывашка ---------- */
+.toast{
+  position:fixed; left:50%; bottom:22px; z-index:45;
+  transform:translate(-50%,16px); opacity:0; pointer-events:none;
+  max-width:92vw; padding:8px 16px;
+  background:#000; border:1px solid var(--line);
+  font-size:1rem; color:var(--text);
+  transition:opacity .15s steps(2), transform .15s steps(2);
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+/* ---------- Сердечко-сюрприз ---------- */
 .heart-wrap{
-  position:fixed; inset:0; z-index:8; pointer-events:none;
+  position:fixed; inset:0; z-index:44; pointer-events:none;
   display:flex; align-items:center; justify-content:center;
-  opacity:0;
+  background:rgba(0,0,0,.82);
+  opacity:0; visibility:hidden;
 }
-.heart-wrap.show{ animation:heartShow 5s ease forwards; }
+.heart-wrap.show{ pointer-events:auto; visibility:visible; animation:heartShow .5s steps(5) forwards; }
 .heart-card{
+  position:relative;
   --size:min(88vw, 88vh, 460px);
   width:var(--size); height:var(--size);
   padding:16px;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   background:#000;
   border:1px solid #fff;
-  border-radius:24px;
 }
 #heart{
-  margin:0; line-height:1.05; white-space:pre;
-  font-size:min(14px, calc((var(--size) - 48px) / 26));
-  text-shadow:0 0 10px rgba(255,77,109,.7);
-  animation:beat 1s ease-in-out infinite;
+  margin:0; font-family:var(--title); line-height:1; white-space:pre;
+  font-size:min(16px, calc((var(--size) - 40px) / 28));
+  animation:beat 1s steps(4) infinite;
 }
-/* каждая буква сердечка переливается со своей задержкой (волна) */
 #heart span{ animation:hshine 1.8s linear infinite; }
 @keyframes hshine{
-  0%  { color:#ff4d6d; }
-  25% { color:#ff8fab; }
-  45% { color:#ffffff; }
-  65% { color:#ffc2d1; }
-  100%{ color:#ff4d6d; }
+  0%{ color:#6a6a6a; } 45%{ color:#ffffff; } 100%{ color:#6a6a6a; }
 }
 @keyframes beat{
-  0%,100%{ transform:scale(1); }
-  12%    { transform:scale(1.07); }
-  24%    { transform:scale(1); }
-  36%    { transform:scale(1.045); }
-  50%    { transform:scale(1); }
+  0%,100%{ transform:scale(1); } 12%{ transform:scale(1.07); } 24%{ transform:scale(1); } 36%{ transform:scale(1.045); } 50%{ transform:scale(1); }
 }
 #heartCap{
-  margin-top:1.1em; text-align:center;
-  font-size:clamp(.85rem,3.6vw,1.05rem); font-weight:300; letter-spacing:.06em;
-  color:var(--accent);
-  text-shadow:0 0 14px rgba(182,243,106,.4);
+  margin-top:1.2em; text-align:center;
+  font-family:var(--title); font-size:clamp(.5rem,2.5vw,.7rem); line-height:1.7; letter-spacing:.03em;
+  color:#fff;
 }
+.close{
+  position:absolute; top:-1px; right:-1px;
+  width:38px; height:38px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--title); font-size:.8rem; line-height:1;
+  color:#fff; background:#000;
+  border:1px solid #fff; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.close:hover, .close:focus-visible{ background:#fff; color:#000; outline:none; }
 @keyframes heartShow{
-  0%  { opacity:0; transform:scale(.6); }
-  10% { opacity:1; transform:scale(1.03); }
-  16% { transform:scale(1); }
-  88% { opacity:1; transform:scale(1); }
-  100%{ opacity:0; transform:scale(1.02); }
+  0%  { opacity:0; }
+  100%{ opacity:1; }
+}
+/* ---------- СЕКРЕТ: 3D-сердце «АРИША» ---------- */
+.secret{ position:fixed; inset:0; z-index:60; background:#000; display:none; }
+.secret.show{ display:block; }
+#secCanvas{ display:block; width:100%; height:100%; cursor:pointer; }
+.secret .close{ position:absolute; top:12px; right:12px; z-index:2; }
+.sec-cap{
+  position:absolute; left:0; right:0; bottom:6vh; padding:0 14px; text-align:center;
+  font-family:var(--title); font-size:clamp(.5rem,2.6vw,.75rem); line-height:1.8; letter-spacing:.05em;
+  color:#fff; opacity:0; transition:opacity 1.2s steps(6); pointer-events:none;
+}
+.sec-cap.on{ opacity:1; }
+.sec-cap small{ display:block; margin-top:1em; color:var(--dim); font-size:.7em; }
+@media (max-width:420px){
+  body{ font-size:16px; }
+  .dlg-text{ padding-right:46px; }
+  .tab{ font-size:.52rem; }
 }
 @media (prefers-reduced-motion:reduce){
-  .hint, .title, .hl, #heart, #heart span{ animation:none; }
-  .reveal{ transition-duration:.01s; transition-delay:0s; }
+  .hint, .chev, #heart, #heart span{ animation:none; }
 }
 </style>
 </head>
 <body>
 <main>
-  <h1 class="title">~ для тебя ~</h1>
-  <div class="subtitle">тут тебя ждёт небольшой сюрприз :3</div>
-  <section class="bouquet-wrap">
-    <pre id="bouquet" role="img" aria-label="Букет цветов из ASCII-символов"></pre>
-  </section>
-  <div class="hint">~ листай вниз ~
-v</div>
-  <section class="message" id="message">
-    <p class="ornament reveal">~ * ~ &lt;3 ~ * ~</p>
-    <p class="reveal"><span class="hl">можишь пахвастаца сваим падруням ,любимая котя мая,</span></p>
-    <p class="reveal">спасибо тибе за все,</p>
-    <p class="reveal">эти цветочки каторые не завянут тибе,</p>
-    <p class="reveal">сайт будэт работат всегда,</p>
-    <p class="reveal">буду добавлять сюда разные штучке про наши атнашения и так далее,</p>
-    <p class="reveal">я тебя очень очень сильно лублюю,</p>
-    <p class="reveal">спасиба что поддерживаеш все мои хобби, поддерживаеш меня моральна и так далии</p>
-    <p class="reveal"><span class="hl">я тибя очень очень сильна лублюю :33</span></p>
-    <p class="signature reveal">от тваего кошкмальчика фелепа</p>
-    <p class="ornament reveal">~ * ~ &lt;3 ~ * ~</p>
-  </section>
-  <section class="counter" id="counter">
-    <div class="counter-title" id="cTitle">мы общаемся уже</div>
-    <div class="counter-date"  id="cDate"></div>
-    <div class="counter-grid">
-      <div class="cell"><span class="num" id="nY">0</span><span class="lbl" id="lY">лет</span></div>
-      <div class="cell"><span class="num" id="nMo">0</span><span class="lbl" id="lMo">месяцев</span></div>
-      <div class="cell"><span class="num" id="nD">0</span><span class="lbl" id="lD">дней</span></div>
-      <div class="cell"><span class="num" id="nH">00</span><span class="lbl" id="lH">часов</span></div>
-      <div class="cell"><span class="num" id="nMi">00</span><span class="lbl" id="lMi">минут</span></div>
-      <div class="cell"><span class="num accent" id="nS">00</span><span class="lbl" id="lS">секунд</span></div>
-    </div>
-    <div class="counter-total" id="cTotal"></div>
-  </section>
-  <div class="actions">
-    <button class="btn" id="moreBtn">Ещё сюрприз &lt;3</button>
+  <header class="banner">
+    <h1 class="title" id="title">~ для тебя ~</h1>
+    <div class="subtitle">тут тебя ждёт небольшой сюрприз :3</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-tab="home" aria-selected="true">[ письмо ]</button>
+    <button class="tab" role="tab" data-tab="gallery" aria-selected="false">[ галерея ]</button>
+  </nav>
+
+  <!-- ===== ВКЛАДКА: ПИСЬМО ===== -->
+  <div class="pane tabpane" id="tab-home">
+    <section class="view">
+      <pre id="bouquet" role="img" aria-label="Сердечко из букв A превращается в букет чёрно-белых роз в конверте, нарисованный ASCII-символами"></pre>
+      <div class="replay">[ тык по картинке — запустить ещё раз ]</div>
+    </section>
+    <div class="hint">~ листай вниз ~
+▼</div>
+    <section class="dlg-wrap" id="message">
+      <div class="dlg" id="dlg" tabindex="0" role="button" aria-label="Диалог. Нажми, чтобы читать дальше">
+        <div class="dlg-name">ФЕЛЕП</div>
+        <div class="dlg-count" id="dlgCount">0/0</div>
+        <div class="dlg-text" id="dlgText"></div>
+        <div class="chev" id="chev"><i></i><i></i><i></i></div>
+      </div>
+      <div class="dlg-hint">[ тык / пробел — дальше ]</div>
+    </section>
+    <section class="box" id="counter">
+      <h2 id="cTitle">мы общаемся уже</h2>
+      <div class="counter-date" id="cDate"></div>
+      <div class="counter-grid">
+        <div class="cell"><span class="num" id="nY">0</span><span class="lbl" id="lY">лет</span></div>
+        <div class="cell"><span class="num" id="nMo">0</span><span class="lbl" id="lMo">месяцев</span></div>
+        <div class="cell"><span class="num" id="nD">0</span><span class="lbl" id="lD">дней</span></div>
+        <div class="cell"><span class="num" id="nH">00</span><span class="lbl" id="lH">часов</span></div>
+        <div class="cell"><span class="num" id="nMi">00</span><span class="lbl" id="lMi">минут</span></div>
+        <div class="cell"><span class="num" id="nS">00</span><span class="lbl" id="lS">секунд</span></div>
+      </div>
+      <div class="counter-total" id="cTotal"></div>
+    </section>
+    <section class="box" id="menu">
+      <h2>=== SELECT_ACTION ===</h2>
+      <button class="choice" id="c1"><span class="k">[1] -&gt;</span> Ещё сюрприз &lt;3 <span class="key">(Press 'Z')</span></button>
+      <button class="choice" id="c2"><span class="k">[2] -&gt;</span> Перечитать письмо <span class="key">(Press 'X')</span></button>
+      <button class="choice" id="c3"><span class="k">[3] -&gt;</span> Погладить кошкомальчика <span class="key">(Press 'C')</span></button>
+      <button class="choice" id="c4"><span class="k">[4] -&gt;</span> Открыть галерею <span class="key">(Press 'V')</span></button>
+    </section>
+    <div class="footer">скоро здесь будет ещё больше :33</div>
   </div>
-  <div class="footer">скоро здесь будет ещё больше :33</div>
+
+  <!-- ===== ВКЛАДКА: ГАЛЕРЕЯ ===== -->
+  <div class="pane tabpane" id="tab-gallery" hidden>
+    <section class="box" id="gallery">
+      <h2>=== ГАЛЕРЕЯ ===</h2>
+      <div class="gal-status" id="galStatus"></div>
+      <div class="gal-grid" id="galGrid"></div>
+      <div class="gal-empty" id="galEmpty" hidden>
+        <div class="gal-slots"><div class="slot">?</div><div class="slot">?</div><div class="slot">?</div></div>
+        <p>пока что фоточек нет,<br>но скоро наша первая встреча :33</p>
+        <div class="gal-note">
+          &gt; как добавить фотки: положи их в папку рядом с index.html и назови 1.jpg, 2.jpg, 3.jpg ... (подойдут jpg, jpeg, png, webp, gif; ещё работают photo1.jpg, foto1.jpg, img1.jpg).<br>
+          &gt; если названия другие — впиши их в список GALLERY_FILES в начале скрипта.
+        </div>
+      </div>
+    </section>
+    <div class="footer">~ журнальчик о нашем общении ~</div>
+  </div>
 </main>
+
+<div class="toast" id="toast"></div>
+
 <div class="heart-wrap" id="heartWrap">
   <div class="heart-card">
+    <button class="close" id="heartClose" aria-label="Закрыть">X</button>
     <pre id="heart"></pre>
     <div id="heartCap"></div>
   </div>
 </div>
+
+<!-- Просмотр фото -->
+<div class="lb" id="lb" role="dialog" aria-label="Просмотр фото">
+  <button class="close" id="lbClose" aria-label="Закрыть">X</button>
+  <img id="lbImg" alt="">
+  <div class="lb-bar">
+    <button class="lb-btn" id="lbPrev" aria-label="Назад">&lt;</button>
+    <span id="lbCount"></span>
+    <button class="lb-btn" id="lbNext" aria-label="Вперёд">&gt;</button>
+  </div>
+</div>
+
+<!-- СЕКРЕТ -->
+<div class="secret" id="secret" aria-hidden="true">
+  <canvas id="secCanvas"></canvas>
+  <button class="close" id="secClose" aria-label="Закрыть">X</button>
+  <div class="sec-cap" id="secCap">ариша, я тебя люблю &lt;3<small>[ тык — ещё раз ]</small></div>
+</div>
+
 <script>
 /* ==========================================================
    НАСТРОЙКИ, КОТОРЫЕ МОЖНО МЕНЯТЬ
@@ -312,8 +417,29 @@ const CAPTIONS = [
   "люблю тебя очень-очень <3"
 ];
 const HEART_WORD = "люблю";
-/* ЧАСТОТА КАДРОВ анимации букета (15–25 — самое то) */
+/* ТЕКСТ ДИАЛОГА (cls: hl — подсвеченная реплика, sig — подпись) */
+const LINES = [
+  {t:"~ * ~ <3 ~ * ~"},
+  {t:"привет радуля моя :33", cls:"hl"},
+  {t:"еще раз, я доделал обнову на сайте,"},
+  {t:"переработал дизайн,"},
+  {t:"и сделал галерею с нашими фоточками,"},
+  {t:"короче будет как журнальчик о нашем общении,"},
+  {t:"я тебя очень очень сильно люблю,"},
+  {t:"спасибо тебе за все,"},
+  {t:"ты моя самая любимая кошкадевочка :33", cls:"hl"},
+  {t:"от твоего кошкомальчика фелепа", cls:"sig"},
+  {t:"~ * ~ <3 ~ * ~"}
+];
+/* ГАЛЕРЕЯ: фотки лежат в одной папке с index.html.
+   Если названия необычные — впиши их сюда, например: ["our-first.jpg", "kitty.png"]
+   Файлы 1.jpg, 2.jpg, 3.jpg... (а также photo1.jpg, foto1.jpg, img1.jpg) находятся сами. */
+const GALLERY_FILES = [];
+/* ЧАСТОТА КАДРОВ анимации (15–25 — самое то) */
 const FPS = 22;
+/* ВРЕМЯ АНИМАЦИИ (секунды): вращение сердечка, превращение в букет */
+const T_HEART = 3.2;
+const T_MORPH = 3.8;
 /* ==========================================================
    ВСПОМОГАТЕЛЬНОЕ
    ========================================================== */
@@ -322,248 +448,342 @@ const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const ease  = u => u < .5 ? 2*u*u : 1 - Math.pow(-2*u+2, 2)/2;
 const esc   = c => c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c;
 const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rnd(x,y,s){ const v = Math.sin(x*12.9898 + y*78.233 + s*37.719)*43758.5453; return v - Math.floor(v); }
 /* ==========================================================
-   1. БУКЕТ ИЗ ASCII
+   1. АНИМАЦИЯ: СЕРДЕЧКО ИЗ «A» → ВРАЩЕНИЕ → БУКЕТ ИЗ ASCII
    ========================================================== */
-const W = 71, H = 34;          // размер сетки (шире — чтобы было место для частиц)
-const XOFF = 5;                // сдвиг букета к центру сетки
-const OX = 30 + XOFF, OY = 27; // точка, где сходятся стебли
-/* ---- Палитра: ключ -> цвет. Из неё JS сам считает анимированные оттенки ---- */
-const PAL = {
-  rose:'#ff4d6d',   roseD:'#c9184a',
-  rose2:'#ff8fab',  rose2D:'#e0587f',
-  daisy:'#fff5e1',  daisyC:'#ffd23f',
-  tulipA:'#ff9f43', tulipAD:'#d9731a',
-  tulipB:'#b983ff', tulipBD:'#8a4fe0',
-  sun:'#ffc300',    sunC:'#a8641f',
-  lav:'#c4b0ff',    lav2:'#8f6bff',
-  leaf:'#5eea8f',   leaf2:'#26a65b',
-  paper:'#f3cfa8',  paperH:'#ff8fab',
-  ribbon:'#ffd166'
-};
-function hexToHsl(hex){
-  const r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
-  const mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2, d = mx-mn;
-  let h = 0, s = d === 0 ? 0 : d/(1-Math.abs(2*l-1));
-  if(d !== 0){
-    if(mx === r) h = ((g-b)/d) % 6; else if(mx === g) h = (b-r)/d + 2; else h = (r-g)/d + 4;
-    h *= 60; if(h < 0) h += 360;
-  }
-  return [h, s*100, l*100];
-}
-const HSL = {}, KIND = {};
-for(const k in PAL){
-  HSL[k] = hexToHsl(PAL[k]);
-  KIND[k] = (k==='leaf'||k==='leaf2') ? 'leaf' : (k==='paper'||k==='paperH') ? 'paper' : k==='ribbon' ? 'ribbon' : 'petal';
-}
-/* ---- Штампы цветов ---- */
-function art(s){
-  const rows = s.replace(/^\n/,'').replace(/\n$/,'').split('\n');
-  const w = Math.max(...rows.map(r => r.length));
-  return rows.map(r => r.padEnd(w,' '));
-}
-function makeStamp(src, clsOf){
-  const rows = art(src);
-  const ax = Math.floor(rows[0].length/2), ay = Math.floor(rows.length/2);
-  const cells = [];
-  rows.forEach((r,j)=>{
-    const a = r.search(/\S/), b = r.trimEnd().length - 1;
-    if(a < 0) return;
-    for(let i=a;i<=b;i++){
-      const ch = r[i];
-      cells.push({dx:i-ax, dy:j-ay, ch, cls: ch===' ' ? '' : clsOf(ch)});
-    }
-  });
-  return cells;
-}
-const ROSE_SRC = String.raw`
-  ,@@@,
- (@(@)@)
-(@@@@@@@)
- '@@@@@'
-`;
-const roseRed  = makeStamp(ROSE_SRC, c => c==='@' ? 'rose'  : 'roseD');
-const rosePink = makeStamp(ROSE_SRC, c => c==='@' ? 'rose2' : 'rose2D');
-const daisy = makeStamp(String.raw`
- \  |  /
--- (@) --
- /  |  \
-`, c => c==='@' ? 'daisyC' : 'daisy');
-const TULIP_SRC = String.raw`
- /\|/\
- |#|#|
- \###/
-  \#/
-`;
-const tulipA = makeStamp(TULIP_SRC, c => c==='#' ? 'tulipA' : 'tulipAD');
-const tulipB = makeStamp(TULIP_SRC, c => c==='#' ? 'tulipB' : 'tulipBD');
-const sunflower = makeStamp(String.raw`
- \\\|///
--{@@@@@}-
- ///|\\\
-`, c => (c==='@'||c==='{'||c==='}') ? 'sunC' : 'sun');
-const lavender = makeStamp(String.raw`
- &
-&%&
-&%&
- %
-`, c => c==='%' ? 'lav2' : 'lav');
-const gyp = makeStamp(String.raw`
- o
-o.o
-`, () => 'daisy');
-const fern = makeStamp(String.raw`
-  \|/
-~~\|/~~
-`, c => c==='~' ? 'leaf2' : 'leaf');
-const bow = makeStamp(String.raw`
- .--.--.
-(  (@)  )
- '--'--'
-   / \
-`, () => 'ribbon');
-/* ---- Список цветов (сзади -> вперёд) ---- */
-const FLOWERS = [
-  {st:sunflower, x:30, y:3,  bud:'sun',    leaf:-1},
-  {st:gyp,       x:24, y:4,  bud:'daisy'},
-  {st:gyp,       x:36, y:4,  bud:'daisy'},
-  {st:gyp,       x:30, y:7,  bud:'daisy'},
-  {st:roseRed,   x:20, y:7,  bud:'rose',   leaf:-1},
-  {st:rosePink,  x:40, y:7,  bud:'rose2',  leaf: 1},
-  {st:gyp,       x:27, y:8,  bud:'daisy'},
-  {st:gyp,       x:34, y:8,  bud:'daisy'},
-  {st:tulipA,    x:12, y:12, bud:'tulipA', leaf:-1},
-  {st:tulipB,    x:48, y:12, bud:'tulipB', leaf: 1},
-  {st:lavender,  x:20, y:13, bud:'lav'},
-  {st:lavender,  x:41, y:13, bud:'lav'},
-  {st:gyp,       x:6,  y:15, bud:'daisy'},
-  {st:gyp,       x:54, y:15, bud:'daisy'},
-  {st:daisy,     x:30, y:11, bud:'daisy',  leaf: 1},
-  {st:daisy,     x:15, y:17, bud:'daisy',  leaf:-1},
-  {st:daisy,     x:45, y:17, bud:'daisy',  leaf: 1},
-  {st:rosePink,  x:24, y:16, bud:'rose2',  leaf:-1},
-  {st:roseRed,   x:36, y:16, bud:'rose',   leaf: 1},
-  {st:gyp,       x:8,  y:20, bud:'daisy'},
-  {st:gyp,       x:52, y:20, bud:'daisy'},
-  {st:fern,      x:16, y:22, bud:'leaf2'},
-  {st:fern,      x:44, y:22, bud:'leaf2'},
-  {st:fern,      x:22, y:21, bud:'leaf'},
-  {st:fern,      x:38, y:21, bud:'leaf'},
-  {st:fern,      x:26, y:22, bud:'leaf2'},
-  {st:fern,      x:34, y:22, bud:'leaf2'}
+const W = 76, H = 46;       // размер сетки (символов)
+const CX = 38;              // центр букета по горизонтали
+const ET = 31;              // верхний край конверта (строка)
+const ASP = 1.8;            // во сколько раз символ выше, чем шире
+/* Шкала яркости: от редких символов к плотным */
+const RAMP = ".':-~;=+*ox%X#&@";
+const ramp = b => RAMP[Math.min(RAMP.length - 1, Math.floor(clamp(b,0,1) * RAMP.length))];
+/* розы: x,y — центр, R — радиус, dark — «чёрная» роза, dir — куда закручена спираль */
+const ROSES = [
+  {x:38, y:9,  R:11.5, dark:false, dir: 1},
+  {x:22, y:14, R:10,   dark:true,  dir:-1},
+  {x:54, y:14, R:10,   dark:true,  dir:-1},
+  {x:9,  y:22, R:8,    dark:false, dir: 1},
+  {x:67, y:22, R:8,    dark:false, dir:-1},
+  {x:30, y:21, R:9.5,  dark:false, dir:-1},
+  {x:46, y:21, R:9.5,  dark:false, dir: 1},
+  {x:18, y:26, R:7,    dark:true,  dir: 1},
+  {x:58, y:26, R:7,    dark:true,  dir:-1},
+  {x:38, y:25, R:8.5,  dark:true,  dir:-1}
 ];
-FLOWERS.forEach(f => f.x += XOFF);
-// Откуда вылетают искры и лепестки (без папоротника)
-const HEADS = FLOWERS.filter(f => f.st !== fern);
-/* ---- Сетка символов ---- */
-let CH, CL, OCC;
+/* листья: x — основание, a — угол (градусы), L — длина, w — ширина */
+const LEAVES = [
+  {x:26, a:160, L:24, w:4.4},
+  {x:50, a:20,  L:24, w:4.4},
+  {x:30, a:138, L:24, w:4},
+  {x:46, a:42,  L:24, w:4},
+  {x:34, a:116, L:22, w:3.4},
+  {x:42, a:64,  L:22, w:3.4},
+  {x:22, a:172, L:15, w:3},
+  {x:54, a:8,   L:15, w:3}
+];
+/* веточки гипсофилы: bx — откуда, (x,y) — где цветочки */
+const SPRIGS = [
+  {bx:30, x:6,  y:14}, {bx:32, x:13, y:6},  {bx:35, x:24, y:2},
+  {bx:38, x:38, y:1},  {bx:41, x:52, y:2},  {bx:44, x:63, y:6},
+  {bx:46, x:70, y:14}, {bx:28, x:3,  y:22}, {bx:48, x:73, y:22},
+  {bx:26, x:5,  y:30}, {bx:50, x:71, y:30}
+];
+let CH, LV, OCC;
 function clearGrid(){
   CH  = Array.from({length:H}, () => Array(W).fill(' '));
-  CL  = Array.from({length:H}, () => Array(W).fill(''));
+  LV  = Array.from({length:H}, () => Array(W).fill(-1));
   OCC = Array.from({length:H}, () => Array(W).fill(false));
 }
-function put(x,y,c,k){
+/* b — яркость 0..1 */
+function put(x,y,c,b){
+  x = Math.round(x); y = Math.round(y);
   if(x<0 || x>=W || y<0 || y>=H) return;
   CH[y][x] = c;
-  CL[y][x] = (c===' ') ? '' : k;
+  LV[y][x] = c === ' ' ? -1 : 10 + clamp(b,0,1) * 90;
   OCC[y][x] = true;
 }
-function stampAt(cells, cx, cy){
-  for(const c of cells) put(cx + c.dx, cy + c.dy, c.ch, c.cls);
+function putB(x,y,b){ if(b < .07) put(x,y,' ',0); else put(x,y,ramp(b),b); }
+/* символ линии по её направлению (физические координаты, y вниз) */
+function lineCh(tx,ty){
+  let a = Math.atan2(ty,tx) * 180 / Math.PI;
+  a = ((a % 180) + 180) % 180;
+  if(a < 22.5 || a >= 157.5) return '-';
+  if(a < 67.5)  return '\\';
+  if(a < 112.5) return '|';
+  return '/';
 }
-/* ---- Обёртка ---- */
-function drawPaper(){
-  const top = 26, bottom = 33;
-  for(let y=top; y<=bottom; y++){
-    const hw = Math.round(13 - (y-top)*1.3);
-    for(let x=-hw+1; x<=hw-1; x++){
-      let ch, k = 'paperH';
-      if(y===top)         { ch = '~'; k = 'paper'; }
-      else if(y===bottom) { ch = '_'; k = 'paper'; }
-      else                { ch = ['<','3',' ',' '][((x+y*2)%4+4)%4]; }
-      put(OX+x, y, ch, k);
+const inHeart = (x,y) => { const a = x*x + y*y - 1; return a*a*a - x*x*y*y*y <= 0; };
+/* ---------- роза: спиральные лепестки ---------- */
+function drawRose(r, i, tb, amp){
+  const cx = Math.round(r.x + Math.sin(tb*.6 + i*1.7) * amp);
+  const cy = Math.round(r.y + Math.sin(tb*.8 + i) * .5 * amp);
+  const R = r.R, ph = i * 1.3, spin = i * .17 + r.dir * tb * .1 * amp;
+  const Nb = 2.4 + R * .12;
+  const LX = -.55, LY = -.83;
+  const rx = Math.ceil(R + 2), ry = Math.ceil((R + 2) / ASP);
+  for(let yy=-ry; yy<=ry; yy++){
+    for(let xx=-rx; xx<=rx; xx++){
+      const py = yy * ASP, d = Math.hypot(xx, py), th = Math.atan2(py, xx);
+      const Rb = R * (1 + .06*Math.sin(5*th + ph + tb*.4*amp) + .03*Math.sin(9*th + ph*2));
+      if(d > Rb + 1.2) continue;
+      const X = cx + xx, Y = cy + yy;
+      if(d > Rb){ put(X, Y, ' ', 0); continue; }
+      const ct = Math.cos(th), st = Math.sin(th);
+      /* контур розы */
+      if(d > Rb - .95){ put(X, Y, lineCh(-st, ct), r.dark ? .9 : .96); continue; }
+      const n = Math.max(.04, d / Rb);
+      /* сердцевина */
+      if(n < .12){ put(X, Y, '@', r.dark ? .6 : 1); continue; }
+      const f = Nb * Math.pow(n, .7) + r.dir * 3 * th / (2*Math.PI) + spin + .12*Math.sin(3*th + ph);
+      const s = f - Math.floor(f);
+      const gr = Nb * .7 * Math.pow(n, -.3) / Rb;
+      const gt = r.dir * 3 / (2*Math.PI * Math.max(d, .8));
+      const gx = gr*ct - gt*st, gy = gr*st + gt*ct, gm = Math.hypot(gx, gy) || 1;
+      const lg = -(gx*LX + gy*LY) / gm;
+      if(s / gm < .55 + .5 * Math.abs(gy) / gm){
+        /* линия края лепестка */
+        put(X, Y, lineCh(-gy, gx), r.dark ? .88 : .42 + .08*lg);
+      } else {
+        const b = r.dark ? .1 + .3*s + .06*lg : .5 + .46*Math.pow(s, 1.1) + .1*lg;
+        putB(X, Y, b);
+      }
     }
-    put(OX-hw, y, '\\', 'paper');
-    put(OX+hw, y, '/',  'paper');
   }
-  stampAt(bow, OX, 30);
 }
-/* ==========================================================
-   ЦВЕТОВАЯ АНИМАЦИЯ
-   ----------------------------------------------------------
-   Каждый символ перекрашивается каждый кадр:
-   - «волна света» бежит по диагонали через весь букет
-   - лепестки плавно переливаются оттенком и яркостью
-   - листья мерцают зелёным
-   - обёртка и бант пульсируют
-   - после кнопки сюрприза включается радуга
-   ========================================================== */
-function colorOf(k, x, y, t, boost){
-  const b = HSL[k], kind = KIND[k];
-  let h = b[0], s = b[1], l = b[2];
-  const pos = (((x + y*1.6 - t*16) % 80) + 80) % 80;     // положение световой волны
-  const shine = Math.max(0, 1 - Math.min(pos, 80-pos)/5);
-  if(kind === 'petal'){
-    h += Math.sin(t*1.4 + x*.18 + y*.25) * 16;
-    l += Math.sin(t*2.2 + x*.5  - y*.3 ) * 5 + shine*26;
-  } else if(kind === 'leaf'){
-    h += Math.sin(t*1.1 + x*.2 + y*.3) * 14;
-    l += Math.sin(t*1.8 + x*.3 + y*.4) * 7 + shine*18;
-  } else if(kind === 'paper'){
-    h += Math.sin(t*1.2 + x*.1) * (k==='paperH' ? 22 : 6);
-    l += Math.sin(t*3 + x*.45 + y*.3) * 6 + shine*14;
-  } else {
-    l += Math.sin(t*4 + x*.6) * 9 + shine*20;
+/* ---------- лист с прожилками ---------- */
+function drawLeaf(lf, i, tb, amp){
+  const a = (lf.a + Math.sin(tb*.8 + i*1.3) * 3 * amp) * Math.PI / 180;
+  const dx = Math.cos(a), dy = -Math.sin(a), nx = -dy, ny = dx;
+  const L = lf.L, by = ET + 1;
+  for(let y = Math.floor(by - L/ASP) - 1; y <= by + 1; y++){
+    for(let x = Math.floor(lf.x - L) - 1; x <= Math.ceil(lf.x + L) + 1; x++){
+      const px = x - lf.x, py = (y - by) * ASP;
+      const u = (px*dx + py*dy) / L;
+      if(u <= .02 || u >= 1) continue;
+      const v = px*nx + py*ny;
+      const up = Math.pow(u, .85);
+      const hw = lf.w * Math.sin(Math.PI * up);
+      const av = Math.abs(v);
+      if(av > hw) continue;
+      const sg = v < 0 ? -1 : 1;
+      if(av < .5 && u > .04){ put(x, y, lineCh(dx, dy), .8); continue; }
+      if(av > hw - .85){
+        const slope = lf.w * Math.cos(Math.PI*up) * Math.PI * .85 * Math.pow(u, -.15) / L;
+        put(x, y, lineCh(dx + nx*sg*slope, dy + ny*sg*slope), .7);
+        continue;
+      }
+      const vp = u*L/2.6 - av*.55;
+      if(vp - Math.floor(vp) < .17){
+        put(x, y, lineCh(dx*1.43 + nx*sg, dy*1.43 + ny*sg), .55);
+      } else {
+        putB(x, y, .2 + .18 * (1 - av / hw));
+      }
+    }
   }
-  if(boost > 0){                                          // радуга
-    h += boost * ((x*6 + y*5 + t*240) % 360);
-    if(s < 85) s += (85 - s) * boost;
-    l = Math.min(l, 94 - boost*32) + boost*6;
-  }
-  h = (((Math.round(h/6)*6) % 360) + 360) % 360;          // округляем -> соседние символы склеиваются в один span
-  s = Math.round(clamp(s,0,100)/5)*5;
-  l = Math.round(clamp(l,12,96)/3)*3;
-  return 'hsl(' + h + ',' + s + '%,' + l + '%)';
 }
-const GLINT = ['hsl(0,0%,100%)','hsl(50,100%,76%)','hsl(190,100%,80%)','hsl(330,100%,86%)'];
-/* ==========================================================
-   ЧАСТИЦЫ: искры и падающие лепестки
-   ========================================================== */
+/* ---------- гипсофила ---------- */
+function cluster(cx, cy, rad, seed){
+  const SET = ['o','*','.','o',"'"];
+  for(let yy=-3; yy<=3; yy++){
+    for(let xx=-6; xx<=6; xx++){
+      if(Math.hypot(xx, yy*ASP) > rad) continue;
+      const r = rnd(xx + cx*7, yy + cy*13, seed);
+      if(r < .55) put(Math.round(cx) + xx, Math.round(cy) + yy, SET[Math.floor(r*9) % SET.length], .6 + .4*rnd(yy, xx, seed));
+    }
+  }
+}
+function drawSprig(sp, i, tb, amp){
+  const bx = sp.bx, by = ET + 1;
+  const tx = sp.x + Math.sin(tb*.7 + i) * .8 * amp, ty = sp.y;
+  const len = Math.hypot(tx - bx, (ty - by) * ASP);
+  const steps = Math.ceil(len * 1.3);
+  const ch = lineCh(tx - bx, (ty - by) * ASP);
+  for(let k=0; k<=steps; k++){
+    const u = k / steps;
+    put(bx + (tx - bx)*u + Math.sin(u*9 + i)*.6, by + (ty - by)*u, ch, .3);
+  }
+  cluster(tx, ty, 3.4, i + 1);
+  cluster(bx + (tx - bx)*.6, by + (ty - by)*.6 - 1, 2, i + 40);
+  cluster(bx + (tx - bx)*.82, by + (ty - by)*.82 + 1, 1.8, i + 80);
+}
+/* ---------- конверт с клапаном, лентой и сердечком-печатью ---------- */
+function drawWrap(){
+  const FL = 9;
+  for(let y=ET; y<H; y++){
+    const hw = 33 - (y - ET) * 1.55;
+    const xl = Math.ceil(CX - hw), xr = Math.floor(CX + hw);
+    for(let x=xl; x<=xr; x++){
+      const dx = Math.abs(x - CX);
+      const yc = ET + FL * (1 - dx / 33);
+      let ch, b;
+      if(y === ET){ ch = (x % 2 === 0) ? '/' : '\\'; b = .95; }
+      else if(x <= xl + 1 || x >= xr - 1){ ch = x < CX ? '\\' : '/'; b = (x === xl || x === xr) ? .95 : .6; }
+      else if(Math.abs(y - yc) <= .6){ ch = x < CX ? '\\' : '/'; b = .98; }
+      else if(y < yc){ b = .58 + .14*Math.sin(x*.5 + y*.9) + (x < CX ? .07 : -.05); ch = ramp(b); }
+      else { b = .2 + (((x + y*2) % 4 === 0) ? .13 : 0) + .05*Math.sin(y*.8); ch = ramp(b); }
+      put(x, y, ch, b);
+    }
+    /* лента */
+    if(y === ET + 10 || y === ET + 11){
+      for(let x=xl+2; x<=xr-2; x++) put(x, y, y === ET + 10 ? '=' : '-', y === ET + 10 ? .92 : .7);
+    }
+  }
+  /* печать-сердечко */
+  const SY = ET + 9;
+  const hin = (xx, yy) => inHeart(xx / 4.3, -(yy * ASP) / 4.2 + .12);
+  for(let yy=-3; yy<=3; yy++){
+    for(let xx=-5; xx<=5; xx++){
+      if(!hin(xx, yy)) continue;
+      const edge = !hin(xx-1, yy) || !hin(xx+1, yy) || !hin(xx, yy-1) || !hin(xx, yy+1);
+      put(CX + xx, SY + yy, edge ? '#' : '@', 1);
+    }
+  }
+  /* хвосты ленты */
+  put(CX-2, H-2, '/', .85); put(CX-3, H-1, '/', .85);
+  put(CX+2, H-2, '\\', .85); put(CX+3, H-1, '\\', .85);
+}
+function renderScene(tb){
+  clearGrid();
+  const amp = REDUCE ? 0 : clamp(tb / 2.5, 0, 1);
+  SPRIGS.forEach((s, i) => drawSprig(s, i, tb, amp));
+  LEAVES.forEach((l, i) => drawLeaf(l, i, tb, amp));
+  ROSES.forEach((r, i) => drawRose(r, i, tb, amp));
+  drawWrap();
+}
+/* ---------- готовим «точки» для превращения ---------- */
+renderScene(0);
+const TG = [];
+for(let y=0; y<H; y++) for(let x=0; x<W; x++){
+  if(LV[y][x] >= 0 && CH[y][x] !== ' ') TG.push({x, y, ch:CH[y][x], l:LV[y][x]});
+}
+const M = TG.length;               // сколько символов в букете = сколько букв «A» в сердечке
+const U = 23, HY = 20, VY = 22;    // масштаб сердечка, его центр, центр вихря
+/* граница сердечка по углам — чтобы сделать его «пухлым» */
+const RHO = [];
+for(let k=0; k<360; k++){
+  const a = k * Math.PI / 180;
+  let r = 0;
+  while(r < 2 && inHeart(r*Math.cos(a), .15 + r*Math.sin(a))) r += .01;
+  RHO[k] = r;
+}
+function hal(i, b){ let f = 1, r = 0; while(i > 0){ f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }
+function genHeart(n, off, sign){
+  const out = [];
+  let i = off;
+  while(out.length < n){
+    i++;
+    const x = (hal(i, 2) * 2 - 1) * 1.3, y = -1.1 + hal(i, 3) * 2.5;
+    if(!inHeart(x, y)) continue;
+    const ang = Math.atan2(y - .15, x);
+    const k = Math.floor(((ang + 2*Math.PI) % (2*Math.PI)) / (2*Math.PI) * 360) % 360;
+    const rho = Math.hypot(x, y - .15) / RHO[k];
+    if(rho >= 1) continue;
+    out.push({x, y, z: sign * .55 * Math.sqrt(1 - rho*rho)});
+  }
+  return out;
+}
+const half = Math.ceil(M / 2);
+const HP = genHeart(half, 0, 1).concat(genHeart(M - half, 4001, -1));
+/* сопоставляем: каждая «A» летит на своё место в букете (по секторам, чтобы вышел вихрь) */
+function sortKey(px, py, maxR){
+  const ang = Math.atan2(py, px), rad = Math.hypot(px, py);
+  const bin = Math.min(17, Math.floor((ang + Math.PI) / (2*Math.PI) * 18));
+  return bin * 10 + (rad / maxR) * 9.99;
+}
+TG.forEach(t => { t.px = t.x - CX; t.py = (t.y - VY) * ASP; });
+HP.forEach(h => { h.px = h.x * U; h.py = -(h.y - .15) * U; });
+const maxRT = Math.max(...TG.map(t => Math.hypot(t.px, t.py))) || 1;
+const maxRH = Math.max(...HP.map(h => Math.hypot(h.px, h.py))) || 1;
+TG.forEach(t => t.k = sortKey(t.px, t.py, maxRT));
+HP.forEach(h => h.k = sortKey(h.px, h.py, maxRH));
+TG.sort((a, b) => a.k - b.k);
+HP.sort((a, b) => a.k - b.k);
+const PTS = TG.map((t, i) => ({
+  hx:HP[i].x, hy:HP[i].y, hz:HP[i].z,
+  tx:t.x, ty:t.y, ch:t.ch, l:t.l,
+  dl:.5 * (1 - t.y / H) + .12 * Math.random(),
+  sw:1.1 + Math.random() * 1.3,
+  i
+}));
+const T_END = T_HEART + T_MORPH;
+const OM = 1.1, OM2 = .55;
+function phiAt(t){
+  const tt = Math.min(t, T_HEART);
+  const p = OM * tt + OM2 * tt * tt;
+  return t <= T_HEART ? p : p + (OM + 2 * OM2 * T_HEART) * (t - T_HEART);
+}
+const PRI = new Float32Array(W * H);
+function drawMorph(t){
+  clearGrid();
+  PRI.fill(-9);
+  const ph = phiAt(t), c = Math.cos(ph), s = Math.sin(ph);
+  const m = clamp((t - T_HEART) / T_MORPH, 0, 1);
+  const beat = 1 + .05 * Math.pow(Math.abs(Math.sin(t * 3.1)), 8) * (1 - m);
+  const fade = clamp(t / .8, 0, 1);
+  const frame = Math.floor(t * 14);
+  for(const p of PTS){
+    const Xr = p.hx*c + p.hz*s, Z = -p.hx*s + p.hz*c;
+    let px = CX + Xr * U * beat, py = HY - (p.hy - .15) * U * beat / ASP;
+    const hl = (30 + 60 * clamp((Z + .65) / 1.3, 0, 1)) * fade;
+    const e = m > 0 ? ease(clamp((m - p.dl) / .38, 0, 1)) : 0;
+    let ch = 'A', l = hl;
+    if(e > 0){
+      px = px * (1 - e) + p.tx * e;
+      py = py * (1 - e) + p.ty * e;
+      if(e < 1){
+        const ang = Math.sin(Math.PI * e) * p.sw;
+        const dxp = px - CX, dyp = (py - VY) * ASP;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        px = CX + dxp*ca - dyp*sa;
+        py = VY + (dxp*sa + dyp*ca) / ASP;
+      }
+      l = hl * (1 - e) + p.l * e + 22 * Math.sin(Math.PI * e);
+      ch = e < .5 ? 'A' : e < .96 ? RAMP[Math.floor(rnd(p.i, frame, 3) * RAMP.length)] : p.ch;
+    }
+    const xi = Math.round(px), yi = Math.round(py);
+    if(xi < 0 || xi >= W || yi < 0 || yi >= H) continue;
+    const k = yi * W + xi, pri = e * 10 + Z;
+    if(pri <= PRI[k]) continue;
+    PRI[k] = pri;
+    CH[yi][xi] = ch; LV[yi][xi] = l; OCC[yi][xi] = true;
+  }
+}
+/* ---------- частицы-искорки ---------- */
 const parts = [];
 let sparkAcc = 0, petalAcc = 0, lastEl = 0;
-const R = Math.random;
-function addSpark(f, strong){
+const R_ = Math.random;
+function addSpark(r, strong){
   parts.push({
     type:'s',
-    x:f.x + (R()-.5)*6, y:f.y + (R()-.5)*3,
-    vx:(R()-.5) * (strong ? 12 : 4),
-    vy:-(strong ? 2 + R()*8 : 1.2 + R()*3.2),
-    hue: strong ? R()*360 : HSL[f.bud][0] + (R()-.5)*40,
-    life:0, max:(strong ? 1.4 : 1.2) + R()*1.8, ph:R()*6.28
+    x:r.x + (R_()-.5)*8, y:r.y + (R_()-.5)*4,
+    vx:(R_()-.5) * (strong ? 12 : 4),
+    vy:-(strong ? 2 + R_()*8 : 1.2 + R_()*3.2),
+    life:0, max:(strong ? 1.4 : 1.2) + R_()*1.8, ph:R_()*6.28
   });
 }
-function addPetal(f, strong){
+function addPetal(r, strong){
   parts.push({
     type:'p',
-    x:f.x + (R()-.5)*5, y:f.y + R()*2,
-    vx:(R()-.5) * (strong ? 6 : 1.5),
-    vy:1.3 + R()*2 + (strong ? R()*2 : 0),
-    hue: strong ? R()*360 : HSL[f.bud][0] + (R()-.5)*20,
-    ch: [',','~','`','"',';'][Math.floor(R()*5)],
-    life:0, max:4 + R()*2.5, ph:R()*6.28
+    x:r.x + (R_()-.5)*8, y:r.y + R_()*3,
+    vx:(R_()-.5) * (strong ? 6 : 1.5),
+    vy:1.3 + R_()*2 + (strong ? R_()*2 : 0),
+    ch: ['A','a','.',',','~'][Math.floor(R_()*5)],
+    life:0, max:4 + R_()*2.5, ph:R_()*6.28
   });
 }
-function burst(){                                  // залп по кнопке
-  for(let i=0;i<110;i++) addSpark(HEADS[Math.floor(R()*HEADS.length)], true);
-  for(let i=0;i<30;i++)  addPetal(HEADS[Math.floor(R()*HEADS.length)], true);
+function burst(){
+  for(let i=0;i<110;i++) addSpark(ROSES[Math.floor(R_()*ROSES.length)], true);
+  for(let i=0;i<30;i++)  addPetal(ROSES[Math.floor(R_()*ROSES.length)], true);
 }
 function stepParticles(el, dt, boost){
   if(REDUCE) return;
-  if(el > 3.4){                                    // начинаем, когда букет вырос
-    sparkAcc += dt * (16 + boost*70);
-    petalAcc += dt * (2.6 + boost*18);
-    while(sparkAcc >= 1){ sparkAcc--; addSpark(HEADS[Math.floor(R()*HEADS.length)], false); }
-    while(petalAcc >= 1){ petalAcc--; addPetal(HEADS[Math.floor(R()*HEADS.length)], false); }
+  if(el > T_END + .5){
+    sparkAcc += dt * (12 + boost*70);
+    petalAcc += dt * (2.2 + boost*18);
+    while(sparkAcc >= 1){ sparkAcc--; addSpark(ROSES[Math.floor(R_()*ROSES.length)], false); }
+    while(petalAcc >= 1){ petalAcc--; addPetal(ROSES[Math.floor(R_()*ROSES.length)], false); }
   }
   if(parts.length > 450) parts.splice(0, parts.length - 450);
   const damp = Math.pow(.55, dt);
@@ -581,56 +801,15 @@ function stepParticles(el, dt, boost){
     p.y += p.vy * dt;
   }
 }
-/* ---- Главная функция рисования кадра ---- */
 const pre = $('bouquet');
 let boostUntil = 0;
-function rnd(x,y,s){ const v = Math.sin(x*12.9898 + y*78.233 + s*37.719)*43758.5453; return v - Math.floor(v); }
+const gray = l => 'hsl(0,0%,' + l + '%)';
 function draw(el){
-  clearGrid();
   const dt = clamp(el - lastEl, 0, .12); lastEl = el;
   const nowP = performance.now();
   const boost = nowP < boostUntil ? clamp((boostUntil - nowP)/1500, 0, 1) : 0;
-  // 1) форма стеблей
-  const info = FLOWERS.map((f,i)=>{
-    const yEnd = f.y + 1, len = OY - yEnd;
-    const g = REDUCE ? 1 : ease(clamp((el - 0.3 - i*0.13) / 2.0, 0, 1));
-    const amp = REDUCE ? 0 : 0.5 + len*0.055;
-    const sx = f.x + Math.sin(el*(0.5 + 0.07*(i%4)) + i*1.7) * amp * g;
-    const bend = ((i*37)%5 - 2) * 0.6;
-    const xAt = u => OX + (sx-OX)*u + bend*Math.sin(Math.PI*u);
-    return {f, i, len, g, sx, xAt, rows: Math.floor(len*g)};
-  });
-  // 2) стебли
-  for(const s of info){
-    const k = s.i % 2 ? 'leaf' : 'leaf2';
-    for(let r=1; r<=s.rows; r++){
-      const y = OY - r;
-      const x0 = s.xAt(r/s.len), x1 = s.xAt(Math.min(r+1, s.len)/s.len);
-      const d = x1 - x0;
-      const ch = d < -0.5 ? '\\' : d > 0.5 ? '/' : '|';
-      const a = Math.round(x0), b = Math.round(x1);
-      put(a, y, ch, k);
-      if(Math.abs(b-a) >= 2){
-        const dir = Math.sign(b-a);
-        for(let xx=a+dir; xx!==b; xx+=dir) put(xx, y, '_', k);
-      }
-    }
-  }
-  // 3) листики
-  for(const s of info){
-    if(!s.f.leaf || s.rows < Math.round(s.len*0.5)+1) continue;
-    const r = Math.round(s.len*0.5), y = OY - r, x = Math.round(s.xAt(r/s.len));
-    if(s.f.leaf < 0){ put(x-3,y,'<','leaf2'); put(x-2,y,'~','leaf'); put(x-1,y,'~','leaf'); }
-    else            { put(x+1,y,'~','leaf'); put(x+2,y,'~','leaf'); put(x+3,y,'>','leaf2'); }
-  }
-  // 4) головки цветов
-  for(const s of info){
-    if(s.g >= 1) stampAt(s.f.st, Math.round(s.sx), s.f.y);
-    else if(s.rows > 0) put(Math.round(s.xAt(s.rows/s.len)), OY - s.rows, 'o', s.f.bud);
-  }
-  // 5) обёртка и бант
-  drawPaper();
-  // 6) частицы
+  if(el < T_END) drawMorph(el);
+  else renderScene(REDUCE ? 0 : el - T_END);
   stepParticles(el, dt, boost);
   const PM = new Map();
   for(const p of parts){
@@ -639,16 +818,13 @@ function draw(el){
     const fade = 1 - p.life/p.max;
     if(p.type === 's'){
       const ch = fade > .66 ? '*' : fade > .33 ? '+' : '.';
-      const l = Math.round(32 + 48*fade);
-      PM.set(y*W + x, {ch, col:'hsl(' + Math.round(p.hue) + ',95%,' + l + '%)', glow: fade > .45});
+      PM.set(y*W + x, {ch, l:Math.round(30 + 66*fade), glow: fade > .45});
     } else {
-      const l = Math.round(30 + 32*Math.min(1, fade*1.6));
-      PM.set(y*W + x, {ch:p.ch, col:'hsl(' + Math.round(p.hue) + ',90%,' + l + '%)', glow:false});
+      PM.set(y*W + x, {ch:p.ch, l:Math.round(30 + 50*Math.min(1, fade*1.6)), glow:false});
     }
   }
-  // 7) сетка -> HTML (с перекраской и вспышками)
   const sparkStep = Math.floor(el*9);
-  const baseProb = REDUCE ? 0 : 0.03 + boost*0.12;
+  const glintP = REDUCE ? 0 : 0.015 + boost*.1;
   let html = '';
   for(let y=0; y<H; y++){
     let run = '', curCol = null, curGlow = false;
@@ -657,20 +833,21 @@ function draw(el){
       run = '';
     };
     for(let x=0; x<W; x++){
-      const k = CL[y][x];
+      const lv = LV[y][x];
       let ch = CH[y][x], col = null, glow = false;
-      if(k){
-        col = colorOf(k, x, y, el, boost);
-        const kind = KIND[k] || 'petal';
-        const p = kind === 'petal' ? baseProb : kind === 'leaf' ? baseProb*.22 : kind === 'ribbon' ? baseProb*.8 : 0;
+      if(lv >= 0){
+        /* бегущая диагональная волна блеска */
+        const pp = (((x + y*1.6 - el*16) % 80) + 80) % 80;
+        const shine = REDUCE ? 0 : Math.max(0, 1 - Math.min(pp, 80-pp)/5);
+        let l = lv + shine * 24;
+        if(boost > 0) l += boost * 34 * Math.pow(Math.sin(el*10 + x*.3 + y*.2), 2);
         const r = rnd(x, y, sparkStep);
-        if(p > 0 && r < p){                                     // вспышка-блик
-          col = GLINT[Math.floor(r/p*4) % 4]; glow = true;
-          if(kind === 'petal' && ch !== ' ' && rnd(y, x, sparkStep) < .35) ch = '*';
-        }
-      } else if(ch === ' '){
+        if(glintP > 0 && r < glintP){ l = 100; if(lv > 60 && rnd(y, x, sparkStep) < .4) ch = '*'; }
+        l = Math.round(clamp(l, 8, 100) / 4) * 4;
+        col = gray(l); glow = l >= 92;
+      } else if(ch === ' ' && !OCC[y][x]){
         const q = PM.get(y*W + x);
-        if(q){ ch = q.ch; col = q.col; glow = q.glow; }
+        if(q){ ch = q.ch; col = gray(q.l); glow = q.glow; }
       }
       if(col !== curCol || glow !== curGlow){ flush(); curCol = col; curGlow = glow; }
       run += esc(ch);
@@ -680,7 +857,6 @@ function draw(el){
   }
   pre.innerHTML = html;
 }
-/* ---- Подгоняем размер шрифта под экран ---- */
 function fit(){
   const probe = document.createElement('span');
   probe.textContent = 'M'.repeat(40);
@@ -689,17 +865,17 @@ function fit(){
   document.body.appendChild(probe);
   const cw = probe.getBoundingClientRect().width / 40 / 100;
   probe.remove();
-  const byWidth  = (innerWidth - 24) / (W * cw);
-  const byHeight = Math.max(9, (innerHeight - 150) / (H * 1.05));
-  pre.style.fontSize = Math.max(5, Math.min(17, byWidth, byHeight)) + 'px';
+  const avail = Math.min(innerWidth - 28, 640) - 24;
+  const byWidth  = avail / (W * cw);
+  const byHeight = Math.max(9, (innerHeight - 190) / (H * .72));
+  pre.style.fontSize = Math.max(6, Math.min(26, byWidth, byHeight)) + 'px';
 }
 let resizeT;
 addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(fit, 120); });
-/* ---- Запуск анимации (~22 кадра/сек) ---- */
 fit();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-const T0 = performance.now();
-draw(REDUCE ? 99 : 0);
+let T0 = performance.now();
+draw(REDUCE ? T_END : 0);
 if(!REDUCE){
   const STEP = 1000 / FPS;
   let last = 0;
@@ -708,22 +884,67 @@ if(!REDUCE){
     const d = now - last;
     if(d < STEP - 2) return;
     last = now - (d % STEP);
+    if(document.getElementById('tab-home').hidden) return;   // пока открыта галерея — не рисуем
     draw((now - T0)/1000);
   })(T0);
 }
+/* клик по картинке — запустить превращение заново */
+function replayArt(){
+  if(REDUCE) return;
+  T0 = performance.now(); lastEl = 0; parts.length = 0;
+}
+pre.addEventListener('click', replayArt);
 /* ==========================================================
-   2. ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА
+   2. ДИАЛОГ (печатная машинка + история)
    ========================================================== */
-(function setupMessage(){
-  const box = $('message');
-  box.querySelectorAll('.reveal').forEach((p,i) => p.style.setProperty('--i', i));
-  const show = () => box.classList.add('visible');
+const dlg = $('dlg'), dlgText = $('dlgText'), chev = $('chev');
+let idx = -1, typing = false, typeTimer = null, started = false, curFull = '';
+function finishTyping(){
+  clearInterval(typeTimer); typing = false;
+  dlgText.textContent = curFull;
+  chev.classList.toggle('end', idx >= LINES.length - 1);
+  chev.style.visibility = 'visible';
+}
+function showLine(i){
+  idx = i;
+  const L = LINES[i];
+  curFull = L.t;
+  dlgText.className = 'dlg-text' + (L.cls ? ' ' + L.cls : '');
+  $('dlgCount').textContent = (i+1) + '/' + LINES.length;
+  chev.style.visibility = 'hidden';
+  if(REDUCE){ finishTyping(); return; }
+  typing = true;
+  let n = 0;
+  dlgText.textContent = '';
+  clearInterval(typeTimer);
+  typeTimer = setInterval(() => {
+    n++;
+    dlgText.textContent = curFull.slice(0, n);
+    if(n >= curFull.length) finishTyping();
+  }, 32);
+}
+function advance(){
+  if(!started){ started = true; }
+  if(typing){ finishTyping(); return; }
+  if(idx >= LINES.length - 1){ restartDialog(); return; }
+  showLine(idx + 1);
+}
+function restartDialog(){
+  clearInterval(typeTimer); typing = false;
+  idx = -1; showLine(0);
+}
+dlg.addEventListener('click', advance);
+dlg.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); advance(); } });
+(function setupDialog(){
+  dlgText.textContent = '...';
+  chev.style.visibility = 'visible';
+  const startIt = () => { if(!started){ started = true; showLine(0); } };
   if('IntersectionObserver' in window){
     const io = new IntersectionObserver(entries => {
-      if(entries.some(e => e.isIntersecting)){ show(); io.disconnect(); }
-    }, {threshold:.15});
-    io.observe(box);
-  } else show();
+      if(entries.some(e => e.isIntersecting)){ startIt(); io.disconnect(); }
+    }, {threshold:.5});
+    io.observe($('dlg'));
+  } else startIt();
 })();
 /* ==========================================================
    3. СЧЁТЧИК «СКОЛЬКО МЫ ОБЩАЕМСЯ»
@@ -780,20 +1001,128 @@ function tickCounter(){
   const totalDays = Math.floor((b - a) / 86400000);
   const daysWord  = plural(totalDays, ['день','дня','дней']);
   if(future){
-    $('cTitle').textContent = 'до начала нашего отсчёта';
+    $('cTitle').textContent = '=== ДО_НАЧАЛА_ОТСЧЁТА ===';
     $('cTotal').innerHTML   = 'осталось всего: <b>' + totalDays + '</b> ' + daysWord;
   } else {
-    $('cTitle').textContent = 'мы общаемся уже';
+    $('cTitle').textContent = '=== МЫ_ОБЩАЕМСЯ_УЖЕ ===';
     $('cTotal').innerHTML   = 'это всего <b>' + totalDays + '</b> ' + daysWord + ' вместе &lt;3';
   }
 }
 tickCounter();
 setInterval(tickCounter, 1000);
 /* ==========================================================
-   4. КНОПКА «ЕЩЁ СЮРПРИЗ» — сердечко из символов
+   4. ВКЛАДКИ
+   ========================================================== */
+function showTab(name){
+  document.querySelectorAll('.tabpane').forEach(p => { p.hidden = (p.id !== 'tab-' + name); });
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if(name === 'gallery') loadGallery();
+  try{ history.replaceState(null, '', '#' + name); }catch(e){}
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+/* ==========================================================
+   5. ГАЛЕРЕЯ
+   ========================================================== */
+const PREFIXES = ['', 'photo', 'foto', 'img', 'image'];
+const EXTS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'JPG', 'JPEG', 'PNG'];
+const imgUrl = name => './' + encodeURIComponent(name);
+const probe = src => new Promise(res => {
+  const im = new Image();
+  im.onload = () => res(true);
+  im.onerror = () => res(false);
+  im.src = src;
+});
+let galList = [], galState = 'idle';
+async function loadGallery(){
+  if(galState === 'loading' || galState === 'done') return;
+  galState = 'loading';
+  $('galStatus').textContent = 'ищу фоточки...';
+  $('galEmpty').hidden = true;
+  const seen = new Set(), list = [];
+  const add = n => { const k = n.toLowerCase(); if(!seen.has(k)){ seen.add(k); list.push(n); } };
+  GALLERY_FILES.forEach(add);
+  const auto = [];
+  const addAuto = n => { const k = n.toLowerCase(); if(!seen.has(k)){ seen.add(k); auto.push(n); } };
+  /* 1) список файлов из папки (работает на локальных серверах и там, где включён листинг) */
+  try{
+    const r = await fetch('./');
+    if(r.ok){
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      doc.querySelectorAll('a[href]').forEach(a => {
+        let h = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
+        try{ h = decodeURIComponent(h); }catch(e){}
+        h = h.replace(/^\.\//, '');
+        if(/^[^\/]+\.(jpe?g|png|webp|gif|avif)$/i.test(h)) addAuto(h);
+      });
+    }
+  }catch(e){}
+  /* 2) угадываем по номерам: 1.jpg, 2.jpg, photo1.png ... */
+  const jobs = [];
+  PREFIXES.forEach(pre => EXTS.forEach(ext => jobs.push((async () => {
+    const out = [];
+    for(let n = 1; n <= 200; n++){
+      const name = pre + n + '.' + ext;
+      if(!(await probe(imgUrl(name)))) break;
+      out.push(name);
+    }
+    return out;
+  })())));
+  (await Promise.all(jobs)).forEach(a => a.forEach(addAuto));
+  auto.sort((a, b) => a.localeCompare(b, 'ru', {numeric:true}));
+  galList = list.concat(auto);
+  renderGallery();
+}
+function renderGallery(){
+  const grid = $('galGrid');
+  grid.innerHTML = '';
+  if(!galList.length){
+    galState = 'idle';          // вдруг фотки добавят — при следующем открытии поищем снова
+    $('galStatus').textContent = '';
+    $('galEmpty').hidden = false;
+    return;
+  }
+  galState = 'done';
+  $('galEmpty').hidden = true;
+  $('galStatus').textContent = 'фоточек: ' + galList.length + ' <3'.replace('<', '\u2665').replace('3', '');
+  galList.forEach((name, i) => {
+    const b = document.createElement('button');
+    b.className = 'ph';
+    b.setAttribute('aria-label', 'Открыть фото ' + (i + 1));
+    const im = document.createElement('img');
+    im.loading = 'lazy'; im.alt = ''; im.src = imgUrl(name);
+    const no = document.createElement('span');
+    no.className = 'no'; no.textContent = String(i + 1).padStart(2, '0');
+    b.append(im, no);
+    b.addEventListener('click', () => openLb(i));
+    grid.appendChild(b);
+  });
+}
+/* ---------- просмотр фото ---------- */
+const lb = $('lb'), lbImg = $('lbImg');
+const lbOpen = () => lb.classList.contains('show');
+function openLb(i){
+  if(!galList.length) return;
+  const n = galList.length, k = ((i % n) + n) % n;
+  lbImg.src = imgUrl(galList[k]);
+  lb.dataset.i = k;
+  $('lbCount').textContent = (k + 1) + ' / ' + n;
+  lb.classList.add('show');
+}
+function closeLb(){ lb.classList.remove('show'); }
+$('lbClose').addEventListener('click', closeLb);
+$('lbPrev').addEventListener('click', () => openLb(+lb.dataset.i - 1));
+$('lbNext').addEventListener('click', () => openLb(+lb.dataset.i + 1));
+lb.addEventListener('click', e => { if(e.target === lb) closeLb(); });
+/* ==========================================================
+   6. МЕНЮ ДЕЙСТВИЙ
    ========================================================== */
 function buildHeart(){
-  const cols = 42, rows = 22;
+  /* шрифт Press Start 2P — квадратные символы, поэтому сетка 1:1 */
+  const cols = 26, rows = 25;
   let out = '', k = 0;
   for(let j=0;j<rows;j++){
     for(let i=0;i<cols;i++){
@@ -801,7 +1130,7 @@ function buildHeart(){
       const y = 1.3 - j*(2.5/(rows-1));
       const v = Math.pow(x*x + y*y - 1, 3) - x*x*y*y*y;
       if(v <= 0){
-        const delay = -((i*0.035 + j*0.06) % 1.8).toFixed(2);     // волна цвета по диагонали
+        const delay = -((i*0.05 + j*0.07) % 1.8).toFixed(2);
         out += '<span style="animation-delay:' + delay + 's">' + HEART_WORD[k++ % HEART_WORD.length] + '</span>';
       } else out += ' ';
     }
@@ -811,14 +1140,269 @@ function buildHeart(){
 }
 buildHeart();
 let capIndex = 0;
-$('moreBtn').addEventListener('click', () => {
+function surprise(){
   $('heartCap').textContent = CAPTIONS[capIndex++ % CAPTIONS.length];
   const wrap = $('heartWrap');
   wrap.classList.remove('show'); void wrap.offsetWidth; wrap.classList.add('show');
-  // букет: радуга + залп искр и лепестков
   boostUntil = performance.now() + 5000;
   if(!REDUCE) burst();
+  $('heartClose').focus({preventScroll:true});
+}
+function closeHeart(){ $('heartWrap').classList.remove('show'); }
+$('heartClose').addEventListener('click', closeHeart);
+$('heartWrap').addEventListener('click', e => { if(e.target === $('heartWrap')) closeHeart(); });
+let toastT;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg; t.className = 'toast show';
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function reread(){
+  showTab('home');
+  $('message').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block:'center'});
+  started = true;
+  restartDialog();
+}
+function pet(){
+  boostUntil = performance.now() + 2500;
+  if(!REDUCE) burst();
+  toast('кошкомальчик мурлычет... мурррр :3');
+}
+$('c1').addEventListener('click', () => { if(!$('tab-home').hidden) surprise(); });
+$('c2').addEventListener('click', reread);
+$('c3').addEventListener('click', pet);
+$('c4').addEventListener('click', () => { showTab('gallery'); scrollTo(0, 0); });
+/* ==========================================================
+   7. СЕКРЕТ: 3D-СЕРДЦЕ С ИМЕНЕМ «АРИША» → РАССЫПАЕТСЯ → «I LOVE YOU»
+      открывается: 3 быстрых тыка по заголовку «~ для тебя ~»
+      или набрать на клавиатуре «ариша» / «arisha»
+   ========================================================== */
+const secret = $('secret'), sc = $('secCanvas'), sctx = sc.getContext('2d'), secCap = $('secCap');
+const T_IN = 1.6, T_SPIN = 7, T_M = 8.6, T_FIN = T_M + .7 + 1.6, G = .9;
+const SEC_LV = Array.from({length:9}, (_, i) => 'hsl(0,0%,' + Math.round(16 + i*10.5) + '%)');
+let secretOpen = false, secRAF = 0, secT0 = 0, SW = 0, SH = 0, DPR = 1, SS = 1, FS = 2;
+let SP = [];
+const FONT_PX = '"Press Start 2P", monospace';
+/* контур сердечка */
+function heartPt(t){
+  return {
+    x: 16 * Math.pow(Math.sin(t), 3),
+    y: 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t)
+  };
+}
+/* точки текста: рисуем буквы на скрытом холсте и берём закрашенные пиксели */
+function sampleText(lines, size, cw, ch, step){
+  const c = document.createElement('canvas');
+  c.width = cw; c.height = ch;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff';
+  x.font = size + 'px ' + FONT_PX;
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  const lh = size * 1.7;
+  lines.forEach((l, i) => x.fillText(l, cw/2, ch/2 + (i - (lines.length - 1)/2) * lh));
+  const d = x.getImageData(0, 0, cw, ch).data, pts = [];
+  for(let y = 0; y < ch; y += step) for(let xx = 0; xx < cw; xx += step){
+    if(d[(y*cw + xx)*4 + 3] > 128) pts.push({x: xx - cw/2, y: y - ch/2});
+  }
+  return pts;
+}
+function buildSecret(){
+  SP = [];
+  /* сердце: «пухлая» оболочка из точек */
+  const HN = 1800, CYH = -2.5;
+  for(let i = 0; i < HN; i++){
+    const P = heartPt(Math.random() * Math.PI * 2);
+    const k = Math.sqrt(Math.random());
+    const sign = Math.random() < .5 ? -1 : 1;
+    SP.push({
+      hx: P.x * k / 17,
+      hy: (P.y - CYH) * k / 17,
+      hz: sign * .5 * Math.sqrt(1 - k*k) + (Math.random() - .5) * .03,
+      name: false
+    });
+  }
+  /* имя «АРИША» — объёмная надпись в центре сердца */
+  const np = sampleText(['АРИША'], 64, 640, 140, 3);
+  let minx = 1e9, maxx = -1e9;
+  np.forEach(p => { minx = Math.min(minx, p.x); maxx = Math.max(maxx, p.x); });
+  const kk = 1.2 / Math.max(1, maxx - minx);
+  np.forEach(p => {
+    [-.045, .045].forEach(z => SP.push({ hx: p.x*kk, hy: -p.y*kk - .02, hz: z, name: true }));
+  });
+  SP.forEach(p => {
+    p.sx = (Math.random() - .5) * 3.4; p.sy = (Math.random() - .5) * 2.6; p.sz = (Math.random() - .5) * 2;
+    p.ds = Math.random() * .9;                                  // задержка появления
+    p.d  = Math.random() * .7;                                  // задержка рассыпания
+    p.vx = p.hx * .9 + (Math.random() - .5) * .8;
+    p.vy = p.hy * .5 + Math.random() * .6;
+    p.vz = p.hz * .9 + (Math.random() - .5) * .8;
+    p.dm = Math.random() * .7;                                  // задержка сбора в надпись
+    p.sw = (Math.random() - .5) * 140;                          // изгиб траектории
+    p.fl = .6 + Math.random() * .4;                             // итоговая яркость
+    p.ph = Math.random() * 6.28;
+  });
+}
+function buildTargets(){
+  const N = SP.length;
+  const lines = SW / SH < 1 ? ['I LOVE', 'YOU'] : ['I LOVE YOU'];
+  const longest = Math.max(...lines.map(l => l.length));
+  const size = Math.floor(Math.min(SW * .84 / longest, 110));
+  const cw = Math.ceil(SW), ch = Math.ceil(SH);
+  let step = 2, pts = sampleText(lines, size, cw, ch, step);
+  while(pts.length > N * 1.4 && step < 10){ step++; pts = sampleText(lines, size, cw, ch, step); }
+  for(let i = pts.length - 1; i > 0; i--){           // перемешиваем
+    const j = Math.floor(Math.random() * (i + 1));
+    [pts[i], pts[j]] = [pts[j], pts[i]];
+  }
+  FS = Math.max(2, step - .5);
+  SP.forEach((p, i) => {
+    const q = pts[i % pts.length], jit = i >= pts.length ? (Math.random() - .5) * step : 0;
+    p.tx = SW/2 + q.x + jit;
+    p.ty = SH/2 + q.y + jit;
+  });
+}
+function secSize(){
+  SW = innerWidth; SH = innerHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  sc.width = Math.round(SW * DPR); sc.height = Math.round(SH * DPR);
+  SS = Math.min(SW * .4, SH * .34);
+}
+function secFrame(now){
+  if(!secretOpen) return;
+  secRAF = requestAnimationFrame(secFrame);
+  const t = (now - secT0) / 1000;
+  const ctx = sctx;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, SW, SH);
+  const S = SS, f = S * 3.2, cx = SW / 2, cy = SH * .46;
+  const phi = 1.5 * Math.min(t, T_SPIN);
+  const c = Math.cos(phi), s = Math.sin(phi);
+  const beat = t < T_SPIN ? 1 + .035 * Math.pow(Math.abs(Math.sin(t * 3)), 8) : 1;
+  let last = -1;
+  /* сначала сердце, потом имя — чтобы буквы были поверх */
+  for(let pass = 0; pass < 2; pass++){
+    for(const p of SP){
+      if((pass === 1) !== p.name) continue;
+      let X = (p.hx * c + p.hz * s) * S * beat;
+      let Z = (-p.hx * s + p.hz * c) * S * beat;
+      let Y = p.hy * S * beat;
+      let bright = 0, e = 1;
+      if(t < T_SPIN + p.d){
+        /* появление из разлетевшихся точек + вращение */
+        e = ease(clamp((t - p.ds) / 1.1, 0, 1));
+        X = p.sx * S * (1 - e) + X * e;
+        Y = p.sy * S * (1 - e) + Y * e;
+        Z = p.sz * S * (1 - e) + Z * e;
+      } else {
+        /* рассыпается: летит в стороны и падает */
+        const tc = clamp(t - T_SPIN - p.d, 0, T_M - T_SPIN - p.d);
+        X += p.vx * S * tc;
+        Y += (p.vy * tc - .5 * G * tc * tc) * S;
+        Z += p.vz * S * tc;
+      }
+      const per = f / Math.max(f * .3, f + Z);
+      let sx = cx + X * per, sy = cy - Y * per;
+      bright = p.name ? 1 : clamp(.55 - (Z / S) * .9, .14, .95);
+      bright *= (t < T_SPIN + p.d) ? (.15 + .85 * e) : 1;
+      let sz = (p.name ? 2.6 : 1.8) * per;
+      if(t > T_M + p.dm){
+        /* собираются в «I LOVE YOU» */
+        const e2 = ease(clamp((t - T_M - p.dm) / 1.5, 0, 1));
+        const dx = p.tx - sx, dy = p.ty - sy, len = Math.hypot(dx, dy) || 1;
+        const off = Math.sin(Math.PI * e2) * p.sw;
+        let nx = sx + dx * e2 - dy / len * off;
+        let ny = sy + dy * e2 + dx / len * off;
+        bright = bright * (1 - e2) + p.fl * e2;
+        sz = sz * (1 - e2) + FS * e2;
+        if(e2 >= 1){
+          nx += Math.sin(t * 1.7 + p.ph) * .6;
+          ny += Math.cos(t * 1.3 + p.ph) * .6;
+          bright = p.fl * (.72 + .28 * Math.sin(t * 3 + p.ph));
+        }
+        sx = nx; sy = ny;
+      }
+      const li = Math.round(clamp(bright, 0, 1) * 8);
+      if(li !== last){ ctx.fillStyle = SEC_LV[li]; last = li; }
+      const z = Math.max(1, Math.round(sz));
+      ctx.fillRect(Math.round(sx), Math.round(sy), z, z);
+    }
+  }
+  secCap.classList.toggle('on', t > T_FIN);
+}
+async function openSecret(){
+  if(secretOpen) return;
+  closeHeart(); closeLb();
+  secretOpen = true;
+  secret.classList.add('show'); secret.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  secCap.classList.remove('on');
+  try{ await document.fonts.load('64px "Press Start 2P"', 'АРИША I LOVE YOU'); }catch(e){}
+  if(!secretOpen) return;
+  secSize(); buildSecret(); buildTargets();
+  secT0 = performance.now();
+  if(REDUCE) secT0 -= (T_FIN + .5) * 1000;
+  cancelAnimationFrame(secRAF);
+  secRAF = requestAnimationFrame(secFrame);
+}
+function closeSecret(){
+  secretOpen = false;
+  cancelAnimationFrame(secRAF);
+  secret.classList.remove('show'); secret.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+$('secClose').addEventListener('click', e => { e.stopPropagation(); closeSecret(); });
+sc.addEventListener('click', () => {
+  if(secretOpen && (performance.now() - secT0) / 1000 > T_FIN){
+    secT0 = performance.now(); secCap.classList.remove('on');
+  }
 });
+addEventListener('resize', () => {
+  if(!secretOpen || !SP.length) return;
+  secSize(); buildTargets();
+});
+/* секретный вход №1: три быстрых тыка по заголовку */
+let tapN = 0, tapT;
+$('title').addEventListener('click', () => {
+  tapN++;
+  clearTimeout(tapT);
+  if(tapN >= 3){ tapN = 0; openSecret(); }
+  else tapT = setTimeout(() => { tapN = 0; }, 700);
+});
+/* ==========================================================
+   8. КЛАВИАТУРА
+   ========================================================== */
+let typed = '';
+addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(secretOpen) closeSecret();
+    else if(lbOpen()) closeLb();
+    else closeHeart();
+    return;
+  }
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(secretOpen) return;
+  if(lbOpen()){
+    if(e.key === 'ArrowLeft')  openLb(+lb.dataset.i - 1);
+    if(e.key === 'ArrowRight') openLb(+lb.dataset.i + 1);
+    return;
+  }
+  const k = e.key.toLowerCase();
+  /* секретный вход №2: набрать «ариша» */
+  if(k.length === 1){
+    typed = (typed + k).slice(-6);
+    if(typed.endsWith('ариша') || typed.endsWith('arisha')){ typed = ''; openSecret(); return; }
+  }
+  if(k === 'z' || k === 'я' || k === '1'){ if(!$('tab-home').hidden) surprise(); }
+  else if(k === 'x' || k === 'ч' || k === '2') reread();
+  else if(k === 'c' || k === 'с' || k === '3') pet();
+  else if(k === 'v' || k === 'м' || k === '4'){ showTab('gallery'); scrollTo(0, 0); }
+});
+/* ==========================================================
+   9. СТАРТ: открыть нужную вкладку по адресу (#gallery)
+   ========================================================== */
+if(location.hash === '#gallery') showTab('gallery');
 </script>
 </body>
 </html>
